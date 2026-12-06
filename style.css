@@ -1,23 +1,22 @@
 /* Variables */
 :root {
     
-    --BrightBG: #edf1f5;
-    --DarkBG: #0c0f12;
-    --DarkPanel: #14181f;
-    --MediumBG: #4e7db3;
-    --BreadText: #163C6E;
-    --BoxColor: #ffffff;
-    --PriceColor: #2b2b2b;
+    --Base: #F2F1EE;
+    --Cards: #FAF9F6;
+    --Dividers: #C8C5BF;
+    --TextButtons: #191919;
+    --SecondaryText: #555555;
+    --Accent: #202020;
+    --HeaderFooter: #111111;
 
 }
-
 
 /*Dividers*/
 
 .Divider {
     width: 100%;
     height: 25px;
-    background-color: var(--BreadText);
+    background-color: var(--Accent);
 }
 
 
@@ -28,7 +27,7 @@
 
 
 .Linebreak {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: var(--Dividers);
     height: 520px;
     width: 2px;
     margin: 40px;
@@ -36,7 +35,7 @@
 }
 
 .Linebreak2 {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: var(--Dividers);
     height: 2px;
     width: min(70vw, 1000px);
     margin: 40px auto;
@@ -75,7 +74,7 @@
 /* Header */
 
 header {
-    background-color: var(--DarkBG);
+    background-color: var(--HeaderFooter);
     position: fixed;
     top: 0;
     left: 0;
@@ -84,7 +83,7 @@ header {
     z-index: 100;
     overflow: visible;
     box-sizing: border-box;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -94,7 +93,7 @@ header {
     position: relative;
     display: flex;
     width: 100%;
-    padding: 0 24px;
+    padding: 0 24px 12px 24px;
     box-sizing: border-box;
     z-index: 2;
     justify-content: space-between;
@@ -108,7 +107,7 @@ header::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--DarkPanel);
+    background-color: var(--Accent);
     clip-path: polygon(0 0, 25% 0, 35% 100%, 0 100%);
     z-index: 1;
 }
@@ -120,7 +119,7 @@ header::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: var(--DarkPanel);
+    background-color: var(--Accent);
     clip-path: polygon(75% 0, 100% 0, 100% 100%, 65% 100%);
     z-index: 1;
 }
@@ -137,10 +136,10 @@ header > a,
 }
 
 .HeaderLogo {
-    height: 45px;
-    width: 225px;
+    height: 61px;
+    width: 256px;
     transform: translate(0, 25px);
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     -webkit-mask-image: url('images/Logo/ElitePoolLogo_Long.png');
     mask-image: url('images/Logo/ElitePoolLogo_Long.png');
     -webkit-mask-size: contain;
@@ -154,8 +153,43 @@ header > a,
 
 @media (hover: hover) {
     .HeaderLogoLink:hover .HeaderLogo {
-        background-color: var(--MediumBG);
+        background-color: var(--Dividers);
     }
+}
+
+@media (max-width: 1440px) {
+    .BottomHeader{
+        margin-bottom: 40px;
+    }
+
+     header.menu-open .hamburger-btn {
+        display: flex !important;
+        position: fixed !important;
+        top: 29px !important;
+        left: 20px !important;
+        right: auto !important;
+        margin: 0 !important;
+        z-index: 1003;
+    }
+
+    header.menu-open .BottomHeader {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        position: absolute !important;
+        width: 35%;
+        top: 100px !important;
+        left: 0 !important;
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        background-color: var(--Accent);
+        box-shadow: 0 12px 24px color-mix(in srgb, var(--TextButtons) 40%, transparent);
+    }
+
+        header.menu-open > a,
+    header.menu-open .HeaderLogoLink {
+        transform: translateY(-20px);
+    }
+
 }
 
 @media (max-width: 900px) {
@@ -191,17 +225,6 @@ header > a,
         padding: 0 !important;
     }
 
-    .hamburger-btn,
-    header.menu-open .hamburger-btn {
-        display: flex !important;
-        position: fixed !important;
-        top: 29px !important;
-        left: 20px !important;
-        right: auto !important;
-        margin: 0 !important;
-        z-index: 1003;
-    }
-
     .navleft,
     .navright {
         display: none;
@@ -216,8 +239,7 @@ header > a,
         width: 100% !important;
         max-height: calc(100dvh - 76px);
         overflow-y: auto;
-        background-color: var(--DarkPanel);
-        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 12px 24px color-mix(in srgb, var(--TextButtons) 40%, transparent);
     }
 
     header.menu-open .navleft,
@@ -231,11 +253,10 @@ header > a,
 /*DropDownMenu*/
 
 .nav-link, .drop-btn {
-    color: var(--BrightBG);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--Base);
+    font-family: 'Manrope', sans-serif;
     font-size: 0.75rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
     text-transform: uppercase;
     background: none;
     border: none;
@@ -291,7 +312,7 @@ header > a,
     position: absolute;
     top: 100%;
     left: 0;
-    background-color: var(--DarkPanel);
+    background-color: var(--TextButtons);
     min-width: 180px;
     border-radius: 4px;
     padding: 12px 0;
@@ -325,29 +346,27 @@ header > a,
 }
 
 .dropdown-menu a {
-    color: var(--BrightBG);
+    color: var(--Base);
     text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Manrope', sans-serif;
     font-size: 0.85rem;
-    letter-spacing: 0.08em;
     padding: 8px 20px;
-    text-transform: uppercase;
+    letter-spacing: 0.13rem;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 @media (hover: hover) {
     .nav-link:hover {
-        color: var(--MediumBG);
+        color: var(--SecondaryText);
     }
 
     .drop-btn:hover,
     .dropdown:hover .drop-btn {
-        color: var(--BrightBG);
+        color: var(--Base);
     }
 
     .dropdown-menu a:hover {
-        background-color: var(--DarkBG);
-        color: var(--MediumBG);
+        background-color: var(--TextButtons);
     }
 }
 
@@ -362,14 +381,21 @@ header > a,
     padding: 0;
     cursor: pointer;
     z-index: 11;
-    transform: translate(-35px,-25px);
+    transform: none;
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    width: 44px;
+    min-width: 44px;
+    max-width: none;
 }
 
 .hamburger-btn span {
     display: block;
-    width: 15%;
+    width: 100%;
     height: 2px;
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     transition: transform 0.3s ease, opacity 0.3s ease;
     margin: 5px;
 }
@@ -410,7 +436,7 @@ header.menu-open .hamburger-btn span:nth-child(3) {
         gap: 12px;
         margin:0;
         padding: 12px 24px;
-        background-color: var(--DarkPanel);
+        background-color: var(--Accent);
         box-sizing: border-box;
         transform: translate(0, -5px);
     }
@@ -439,13 +465,15 @@ header.menu-open .hamburger-btn span:nth-child(3) {
         opacity: 1;
         visibility: visible;
     }
+
+    
 }
 
 
 /* body */
 
 html, body {
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     margin: 0;
     padding: 0;
     width: 100%;
@@ -453,7 +481,7 @@ html, body {
 }
 
 .Base {
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     position: relative;
     z-index: 2;
     margin-top: min(56.26vw, 100vh);
@@ -476,6 +504,7 @@ html, body {
 .Carousel {
     position: relative;
     width: 100%;
+    background-color: #000;
 }
 
 .Carouselimage:first-child {
@@ -487,9 +516,12 @@ html, body {
     top: 0;
     left: 0;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
-    animation: crossfade 24s linear infinite;
+    opacity: 0;
+    will-change: opacity;
+    animation: crossfade 24s ease-in-out infinite;
 }
 
 .Carouselimage:nth-child(1) { animation-delay: 0s; }
@@ -497,13 +529,30 @@ html, body {
 .Carouselimage:nth-child(3) { animation-delay: 12s; }
 .Carouselimage:nth-child(4) { animation-delay: 18s; }
 
+@keyframes crossfade {
+    0% {
+        opacity: 0;
+    }
+    5% {
+        opacity: 1;
+    }
+    25% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
 
 /* ServicesSection*/
 
 .Title {
     text-align: center;
-    padding: 50px 20px;
-    margin: 25px auto;
+    margin: 40px auto 10px auto;
 }
 
 .Services {
@@ -538,8 +587,8 @@ html, body {
 }
 
 .BreadIcon img {
-    width: 64px;
-    height: 64px;
+    width: 96px;
+    height: 96px;
     object-fit: contain;
 }
 
@@ -553,34 +602,26 @@ button {
     width: 100%;
     max-width: 260px;
     min-width: 0; 
-    min-height: 56px;
-    padding: 12px 20px;
+    min-height: 36px;
+    padding: 0 24px;
     border-radius: 8px;
-    background-color: var(--BreadText);
-    color: var(--BrightBG);
-    font-family: 'Montserrat', sans-serif;
+    background-color: var(--TextButtons);
+    color: var(--Base);
+    font-family: 'Manrope', sans-serif;
     font-size: 0.95rem;
     font-weight: 400;
-    letter-spacing: 0.12em;
     margin-top: auto; 
     transition: background-color 0.2s ease;
     box-sizing: border-box;
 }
 @media (hover: hover) {
-    .Servicebox button:hover {
-        background-color: var(--MediumBG);
+    button:hover {
+        background-color: var(--SecondaryText);
     }
 }
 
 .button-outline {
     background-color: transparent;
-}
-
-@media (hover: hover) {
-    .button-outline:hover {
-        background-color: #0284c7;
-        color: #ffffff;
-    }
 }
 
 @media (max-width: 768px) {
@@ -614,7 +655,7 @@ button {
 
 .Hidden {
     display: none;
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     scroll-margin-top: 100px;
 }
 
@@ -643,7 +684,7 @@ button {
     background-color: #0000;
     height: 600px;
     width: 310px;
-    box-shadow: 0px 0px 4px rgba(78, 78, 78, 0.0);
+    box-shadow: 0px 0px 4px transparent;
     padding: 10px;
     box-sizing: border-box;
 }
@@ -654,22 +695,21 @@ button {
 }
 
 .AvtalCard h1 {
-    color: var(--BreadText);
+    color: var(--TextButtons);
 }
 
 .AvtalCard p {
-    color: var(--MediumBG);
+    color: var(--SecondaryText);
 }
 
 .service-list {
-    color: var(--DarkPanel);
+    color: var(--SecondaryText);
     margin-left: 0;
     margin-right: auto;
 }
 
 .AvtalCard li {
-    color: var(--DarkBG);
-    letter-spacing: 0.1em;
+    color: var(--SecondaryText);
     font-size: 0.75rem;
     font-weight: 400;
     margin-top: 6px;
@@ -677,27 +717,23 @@ button {
 
 .Bronze {
     color: #9A3412;
-    letter-spacing: 0.12em;
     font-size: 1.1rem;
     font-weight: 650;
 }
 
 .Silver {
     color: #64748B;
-    letter-spacing: 0.12em;
     font-size: 1.1rem;
     font-weight: 650;
 }
 
 .Gold {
-    letter-spacing: 0.12em;
     color: #B45309;
     font-size: 1.1rem;
     font-weight: 650;
 }
 
 .Platinum {
-    letter-spacing: 0.12em;
     color: #113255;
     font-size: 1.1rem;
     font-weight: 650;
@@ -711,9 +747,9 @@ button {
 }
 
 .Price h1 {
-    font-weight: 900;
+    font-weight: 800;
     font-size: 2.6em;
-    color: var(--PriceColor);
+    color: var(--TextButtons);
 }
 
 .segmented-toggle {
@@ -722,11 +758,11 @@ button {
     grid-template-columns: repeat(3, 1fr);
     width: fit-content;
     max-width: calc(100% - 32px);
-    background-color: #e2e8f0;
+    background-color: var(--Cards);
     padding: 4px;
     border-radius: 999px;
     margin: 0 auto 48px auto;
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Manrope', sans-serif;
     user-select: none;
     box-sizing: border-box;
 }
@@ -742,15 +778,14 @@ button {
     text-align: center;
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #475569;
+    color: var(--SecondaryText);
     cursor: pointer;
     transition: color 0.25s ease;
     white-space: nowrap;
 }
 
 .segmented-toggle input[type="radio"]:checked + label {
-    color: #ffffff;
+    color: var(--Base);
 }
 
 .segmented-glider {
@@ -759,9 +794,9 @@ button {
     left: 4px;
     bottom: 4px;
     width: calc((100% - 8px) / 3);
-    background-color: #113255;
+    background-color: var(--TextButtons);
     border-radius: 999px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--TextButtons) 20%, transparent);
     transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
     z-index: 1;
 }
@@ -796,10 +831,10 @@ button {
         width: 100%;
         max-width: 100%;
         height: auto;
-        background-color: #f3f7fa;
+        background-color: var(--Cards);
         min-height: 100%;
         padding: 28px 24px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--Dividers);
         border-radius: 5px;
     }
 
@@ -863,7 +898,7 @@ button {
   margin: 40px auto;
   border-collapse: collapse;
   text-align: center;
-  color: var(--BreadText);
+  color: var(--TextButtons);
 }
 
 .comparison-table .feature-header,
@@ -875,14 +910,13 @@ button {
 .comparison-table th {
   vertical-align: bottom;
   padding: 16px 12px;
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: 2px solid var(--Dividers);
   font-size: 0.9rem;
-  letter-spacing: 0.08em;
 }
 
 .comparison-table td {
   padding: 14px 12px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--Dividers);
   font-size: 0.9rem;
 }
 
@@ -916,7 +950,6 @@ button {
   .comparison-table th {
     padding: 12px 6px;
     font-size: 0.72rem;
-    letter-spacing: 0.03em;
   }
 
   .comparison-table td {
@@ -928,7 +961,7 @@ button {
   .comparison-table td:first-child {
     position: sticky;
     left: 0;
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
     padding-right: 10px;
     z-index: 1;
   }
@@ -959,8 +992,8 @@ button {
 }
 
 .Servicecard {
-  background-color: var(--BoxColor);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  background-color: var(--Cards);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--TextButtons) 4%, transparent);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -1060,8 +1093,7 @@ button {
 .Priceleft h1 {
     font-weight: 850;
     font-size: clamp(1.75rem, 4vw, 2.2rem);
-    letter-spacing: 0.1em;
-    color: var(--PriceColor);
+    color: var(--TextButtons);
     margin: 0;
 }
 
@@ -1094,7 +1126,7 @@ button {
 }
 
 .byggSektion3 {
-  background-image: url('images/stock/Gen/Sketchtofinished.png');
+  background-image: url('images/stock/Gen/Sketchtofinished.jpg');
 }
 
 .Byggcard {
@@ -1102,13 +1134,13 @@ button {
   max-width: 700px;
   height: auto;
   min-height: 300px;
-  background-color: var(--BrightBG);
+  background-color: var(--Base);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   padding: 40px 50px;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--TextButtons) 25%, transparent);
   box-sizing: border-box;
 }
 
@@ -1146,7 +1178,7 @@ button {
     padding-bottom: 5px;
     margin: 0;
     box-shadow: none;
-    background-color: var(--BrightBG);
+    background-color: var(--Base);
   }
 
   .Byggcard p {
@@ -1205,7 +1237,7 @@ button {
     max-height: 512px;
     object-fit: cover;
     border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--TextButtons) 25%, transparent);
     flex-shrink: 0;
 }
 
@@ -1260,7 +1292,7 @@ button {
 .Kontaktsektion {
     display: flex;
     flex-direction: column;
-    background-color: var(--DarkPanel);
+    background-color: var(--Accent);
     padding-top: 40px;
     padding-bottom: 80px;
     padding-left: 20%;
@@ -1271,11 +1303,11 @@ button {
 }
 
 .Kontaktsektion h2 {
-    color:var(--BrightBG);
+    color:var(--Base);
 }
 
 .Kontaktsektion p {
-    color: var(--BrightBG);
+    color: var(--Base);
 }
 
 .step {
@@ -1283,7 +1315,7 @@ button {
 }
 
 .step h3 {
-    color: var(--BrightBG);
+    color: var(--Base);
     font-size: 0.9rem;
     justify-self: bottom;
 
@@ -1320,9 +1352,8 @@ button {
   margin-top: 8px;
   font-family: inherit;
   font-size: 14px;
-  letter-spacing: 0.04em;
-  color: #0f172a;
-  background-color: #f1f5f9;
+  color: var(--TextButtons);
+  background-color: var(--Cards);
   border: 2px solid transparent;
   border-radius: 10px;
   outline: none;
@@ -1332,25 +1363,25 @@ button {
 
 .step input::placeholder,
 .step textarea::placeholder {
-  color: #64748b;
+  color: var(--SecondaryText);
   opacity: 1;
 }
 
 .step input:hover,
 .step textarea:hover {
-  background-color: var(--MediumBG);
+  background-color: var(--SecondaryText);
 }
 
 .step input:focus,
 .step textarea:focus {
-  background-color: #ffffff;
-  border-color: #38bdf8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  background-color: var(--Base);
+  border-color: var(--Dividers);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--Dividers) 25%, transparent);
 }
 
 .choice-btn {
-    color: var(--DarkPanel);
-    background-color: var(--BrightBG);
+    color: var(--TextButtons);
+    background-color: var(--Base);
     min-width: 130px;
     min-height: 32px;
     margin-top: 0;
@@ -1358,13 +1389,13 @@ button {
 }
 
 .choice-btn:hover {
-    background-color: var(--BoxColor);
-    color: var(--BreadText);
+    background-color: var(--SecondaryText);
+    color: var(--Cards);
 }
 
 .choice-btn.selected {
-  background-color: var(--MediumBG);
-  color: var(--BrightBG);
+  background-color: var(--SecondaryText);
+  color: var(--Base);
   font-weight: 600;
 }
 
@@ -1519,160 +1550,685 @@ button {
 }
 
 
-/*Produkter*/
+/*Spabad*/
 
-.Produktsida {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 24px;
-    box-sizing: border-box;
-}
-
-.Produktsida button {
-    margin-top: 5%;
-}
-
-.Produktsida h2 {
-    margin-top: 10%;
-}
-
-.ProduktCard {
-    display: flex;
-    align-items: flex-start;
-    gap: 8%;
+.dynamic-product {
     width: 100%;
-    max-width: 1100px;
-    box-sizing: border-box;
-}
-
-.Produktpris {
-    margin-top: 40px;
-    margin-bottom: 20px;
-}
-
-.Produktbilder {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    width: 35%;
-    max-width: 360px;
-    flex-shrink: 0;
-}
-
-.Produktbilder img {
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    object-fit: cover;
-}
-
-.produktText {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-}
-
-.produktText p {
+    max-width: 100%;
+    margin: 0;
     padding: 0;
-    margin: 4px 0;
-    font-size: 0.9rem;
-    line-height: 1.5;
-}
-
-.SwimSpasida {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 24px;
     box-sizing: border-box;
 }
 
-.SwimSpasida button {
-    margin-top: 5%;
-}
-
-.SwimSpasida h1 {
-    margin-top: 10%;
-}
-
-.Duotext {
-    display: flex;
-    gap: 32px;
+.dp-hero {
+    position: relative;
     width: 100%;
+    padding-top: 100px;
 }
 
-.Duotext > * {
+.dp-hero img {
+    position: fixed;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    object-position: bottom center;
+    z-index: 0;
+    pointer-events: none;
+    display: block;
+}
+
+.dp-hero-overlay {
+    position: relative;
+    z-index: 2;
+    margin-top: 430px;
+    padding: 20px 28px;
+    background: linear-gradient(
+        to top,
+        var(--TextButtons),
+        color-mix(in srgb, var(--TextButtons) 88%, transparent)
+    );
+    color: var(--Base);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.dp-brand {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.dp-hero-overlay h1 {
+    color: var(--Base);
+    margin: 4px 0 0 0;
+}
+
+.Naub {
+    position: relative;
+    z-index: 2;
+    background-color: var(--Base);
+    display: flex;
+    width: 100%;
+    padding: 36px max(24px, calc((100vw - 1400px) / 2)) 0;
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.Naub2 {
+    position: relative;
+    z-index: 2;
+    margin:0;
+    background-color: var(--Base);
+    padding-top: 20px;
+}
+
+.product-selector {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    max-height: 65vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    gap: 10px;
+    width: 220px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 12px 0 0;
+    box-sizing: border-box;
+}
+
+.product-selector button {
+    min-width: auto;
+    min-height: 40px;
+    padding: 8px 16px;
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.product-selector button.active {
+    background-color: var(--SecondaryText);
+}
+
+.dp-main {
+    display: flex;
     flex: 1;
+    min-width: 0;
+    gap: 40px;
+    margin-top: 0;
+    align-items: flex-start;
+}
+
+.dp-info-col {
+    flex: 1.5;
     min-width: 0;
 }
 
-.Swimspaprodukt {
+.dp-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.dp-old-price {
+    text-decoration: line-through;
+    color: var(--SecondaryText);
+    font-size: 1.1rem;
+}
+
+.dp-current-price {
+    color: var(--TextButtons);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.dp-description {
+    white-space: pre-line;
+    margin: 0 0 28px 0;
+}
+
+.dp-specs {
+    padding-left: 20px;
+    margin-top: 12px;
+}
+
+.dp-specs li {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.dp-views-col {
+    flex: 0 0 240px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    width: 100%;
-    max-width: 1100px;
-    box-sizing: border-box;
+    gap: 20px;
 }
 
-.Swimspaprodukt img {
-    width: 100%;
-    max-width: 1024px;
-    height: auto;
-    margin: 32px 0;
+.dp-view-card {
+    background-color: var(--Cards);
     border-radius: 12px;
+    padding: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--TextButtons) 6%, transparent);
+}
+
+.dp-view-card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.dp-view-card span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--TextButtons);
+}
+
+.dp-gallery-section {
+    position: relative;
+    z-index: 2;
+    background-color: var(--Base);
+    width: 100%;
+    padding: 48px max(24px, calc((100vw - 1400px) / 2)) 80px;
     box-sizing: border-box;
 }
 
-@media (max-width: 900px) {
-    .Produktsida,
-    .SwimSpasida {
-        padding: 0 20px;
+.dp-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.dp-gallery img {
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: zoom-in;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--TextButtons) 8%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+    .dp-gallery img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--TextButtons) 16%, transparent);
+    }
+}
+
+.dp-lightbox {
+    position: fixed;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--TextButtons) 88%, transparent);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 2000;
+}
+
+.dp-lightbox.open {
+    display: flex;
+}
+
+.dp-lightbox img {
+    width: auto;
+    max-width: 92vw;
+    max-height: 82vh;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px color-mix(in srgb, var(--TextButtons) 50%, transparent);
+    background-color: var(--Base);
+}
+
+.dp-lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    background: none !important;
+    border: none !important;
+    min-width: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    color: var(--Base);
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+@media (max-width: 960px) {
+    .dp-hero {
+        padding-top: 76px;
     }
 
-    .ProduktCard {
+    .dp-hero img {
+        top: 76px;
+        height: 240px;
+    }
+
+    .dp-hero-overlay {
+        margin-top: 240px;
+    }
+
+    .Naub {
         flex-direction: column;
-        align-items: center;
-        gap: 28px;
-    }
-
-    .Produktbilder {
-        width: 100%;
-        max-width: 480px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .Produktbilder img {
-        flex: 1 1 200px;
-        max-width: 100%;
-    }
-
-    .produktText {
-        width: 100%;
-    }
-
-    .Produktsida button,
-    .SwimSpasida button {
-        width: 100%;
-        max-width: 320px;
-        min-width: 0;
-        margin-top: 28px;
-    }
-
-    .Duotext {
-        flex-direction: column;
+        padding: 20px 20px 0;
         gap: 16px;
     }
 
-    .Swimspaprodukt img {
-        margin: 20px 0;
+    .product-selector {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 4px 0 12px 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .product-selector::-webkit-scrollbar {
+        display: none;
+    }
+
+    .product-selector button {
+        flex-shrink: 0;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .dp-main {
+        width: 100%;
+        gap: 28px;
+    }
+
+    .dp-gallery-section {
+        padding: 36px 20px 64px;
     }
 }
+
+@media (max-width: 768px) {
+    .dp-hero-overlay {
+        padding: 16px 20px;
+    }
+
+    .dp-main {
+        flex-direction: column;
+    }
+
+    .dp-views-col {
+        flex: none;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .dp-view-card {
+        flex: 1;
+        width: auto;
+    }
+
+    .product-selector button {
+        max-width: 100px;
+    }
+}
+
+@media (max-width: 520px) {
+    .dp-views-col {
+        flex-direction: column;
+    }
+
+    .dp-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/*Swimspa section*/
+
+.Swimage {
+    position: fixed;
+    top: 100px; 
+    left: 0;
+    width: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.Swimage img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    display: block;
+}
+
+.SwimspaTopsection {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    margin-top: 530px;
+    width: 100%;
+    background-color: var(--Base, var(--BrightBG, #f5f7fa));
+    padding-bottom: 40px;
+    box-sizing: border-box;
+    align-items: center;
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.15);
+}
+
+.SwimspaTopsection h1{
+    max-width: 80%;
+    margin-top: 48px;
+}
+
+.SwimspaTopsection p, .SwimspaTopsection h2, .SwimspaTopsection h3{
+    max-width: 80%;
+    text-wrap: auto;
+    margin-top: 8px;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    width: 70%;
+    justify-self: center;
+}
+
+.gallery img {
+    max-width: 256px;
+    height: auto;
+}
+
+.SwimSpasida {
+    z-index: 2;
+    position: relative;
+    background-color: var(--Base, var(--BrightBG, #f5f7fa));
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 40px max(24px, calc((100vw - 1400px) / 2)) 80px;
+    box-sizing: border-box;
+}
+
+.swimspa-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;
+}
+
+.swimspa-card {
+    perspective: 1600px;
+    height: 760px;
+}
+
+.swimspa-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+}
+
+.swimspa-card.flipped .swimspa-card-inner {
+    transform: rotateY(180deg);
+}
+
+.swimspa-front,
+.swimspa-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 4px;
+    background-color: var(--Cards, var(--BoxColor, #ffffff));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 28px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: auto;
+}
+
+ .swimspa-card.flipped .swimspa-front,  .swimspa-card.flipped .swimspa-back {
+    pointer-events: auto;
+ }
+
+.swimspa-front {
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.swimspa-front h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.35rem;
+}
+
+.swimspa-img-wrap {
+    width: 100%;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 4px 0 14px 0;
+    border-radius: 12px;
+    padding: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.swimspa-img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: opacity 0.2s ease;
+}
+
+.swimspa-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.swimspa-thumbs img {
+    width: 52px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.65;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.swimspa-thumbs img:hover,
+.swimspa-thumbs img.active {
+    opacity: 1;
+    border-color: var(--TextButtons, var(--DarkPanel));
+    transform: translateY(-2px);
+}
+
+.swimspa-short-desc {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--BreadText);
+    margin: 0 12px 18px 12px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 4px;
+    display: block;
+    text-align: left;
+}
+
+.swimspa-front button,
+.swimspa-back > button {
+    width: 100%;
+    max-width: 240px;
+    min-width: 0;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.swimspa-back {
+    transform: rotateY(180deg);
+    justify-content: space-between;
+    text-align: left;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.swimspa-back-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-shrink: 0;
+}
+
+.swimspa-price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--TextButtons, var(--DarkPanel));
+    margin: 0 0 2px 0;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.swimspa-price span {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--SecondaryText, #64748b);
+    margin-top: 2px;
+}
+
+
+.swimspa-shipping {
+    font-size: 0.78rem;
+    color: var(--SecondaryText, #64748b);
+    margin: 0;
+}
+
+.swimspa-flip-back {
+    background-color: #0000 !important;
+    color: var(--TextButtons, var(--DarkPanel)) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600;
+    min-width: auto !important;
+    min-height: auto !important;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.swimspa-back-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 6px 12px 0;
+    margin: 8px 0 16px 0;
+}
+
+.swimspa-back-scroll h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--TextButtons, var(--DarkPanel));
+}
+
+.swimspa-back-scroll ul {
+    padding-left: 18px;
+    margin: 0 0 14px 0;
+}
+
+.swimspa-back-scroll li {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+.Duotext {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+}
+
+@media (max-width: 1120px) {
+    .swimspa-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .SwimSpasida {
+        margin-top: 100px;
+        padding: 0 18px;
+    }
+
+    .swimspa-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .swimspa-card {
+        perspective: none;
+        height: 620px;
+    }
+
+    .swimspa-card-inner,
+    .swimspa-card.flipped .swimspa-card-inner {
+        transform: none;
+        transform-style: flat;
+        transition: none;
+    }
+
+    .swimspa-front,
+    .swimspa-back {
+        transform: none;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
+        transition: none;
+    }
+
+    .swimspa-back {
+        display: none;
+    }
+
+    .swimspa-card.flipped .swimspa-front {
+        display: none;
+    }
+
+    .swimspa-card.flipped .swimspa-back {
+        display: flex;
+    }
+}
+
+
 
 /*Partners section*/
 
@@ -1716,38 +2272,34 @@ button {
 /* Text */
 
 h1 {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--TextButtons);
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(1.5rem, 3.5vw, 2rem);
     font-weight: 800;
-    letter-spacing: 0.1em;
     line-height: 1.25;
 }
 
 h2 {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--TextButtons);
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(1.2rem, 2.5vw, 1.4rem);
     font-weight: 700;
-    letter-spacing: 0.1em;
     line-height: 1.3;
 }
 
 h3 {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--TextButtons);
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(1.05rem, 2vw, 1.2rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
     line-height: 1.4;
 }
 
 p {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--SecondaryText);
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(0.92rem, 1.5vw, 1rem);
     font-weight: 400;
-    letter-spacing: 0.03em;
     line-height: 1.65;
 }
 
@@ -1756,38 +2308,27 @@ a {
 }
 
 ul {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--SecondaryText);
+    font-family: 'Manrope', sans-serif;
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.03em;
     line-height: 1.6;
 }
 
 li {
-    color: var(--BreadText);
-    font-family: 'Montserrat', sans-serif;
+    color: var(--TextButtons);
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(0.9rem, 1.5vw, 1rem);
     font-weight: 400;
-    letter-spacing: 0.03em;
     line-height: 1.6;
-}
-
-.RedText {
-    color: #dc2626;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.4;
 }
 
 
 /*Footer*/
 
 footer {
-  background-color: var(--DarkPanel);
-  color: #f8fafc;
+  background-color: var(--Accent);
+  color: var(--Base);
   width: 100%;
   min-height: 85px;
   box-sizing: border-box;
@@ -1800,7 +2341,7 @@ footer {
 .FooterLogo {
   width: 132px;
   height: 29px;
-  background-color: var(--BrightBG);
+  background-color: var(--Base);
   -webkit-mask-image: url('images/Logo/ElitePoolLogo_Long.png');
   mask-image: url('images/Logo/ElitePoolLogo_Long.png');
   -webkit-mask-size: contain;
@@ -1816,7 +2357,7 @@ footer {
 
 @media (hover: hover) {
   .FooterLogoLink:hover .FooterLogo {
-    background-color: var(--MediumBG);
+    background-color: var(--SecondaryText);
   }
 }
 
@@ -1841,20 +2382,20 @@ footer {
 }
 
 .Footernav h3 {
-  color: var(--BrightBG);
+  color: var(--Base);
   font-size: 0.9rem;
   margin: 0;
 }
 
 .Footernav p {
-  color: var(--BrightBG);
+  color: var(--Base);
   font-size: 0.75rem;
   margin: 0;
   overflow-wrap: break-word;
 }
 
 .Footernav a {
-  color: var(--BrightBG);
+  color: var(--Base);
   font-size: 0.75rem;
   overflow-wrap: break-word;
 }
@@ -1862,7 +2403,7 @@ footer {
 .Footdivider {
   width: 1px;
   align-self: stretch;
-  background-color: #616161;
+  background-color: var(--Dividers);
   flex-shrink: 0;
 }
 
@@ -1880,7 +2421,7 @@ footer {
 }
 
 .Footerbox p {
-  color: var(--BrightBG);
+  color: var(--Base);
   font-size: 0.8rem;
   margin: 0;
 }
@@ -1946,20 +2487,6 @@ footer {
 /* animations */
 
 /* Carousel animation */
-
-@keyframes crossfade {
-
-    0% { opacity: 0; }
-    
-    5% { opacity: 1; } 
-    
-    25% { opacity: 1; } 
-    
-    30% { opacity: 0; } 
-    
-    100% { opacity: 0; }
-
-}
 
 @keyframes moveLeft {
   0% {

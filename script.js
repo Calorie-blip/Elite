@@ -394,5 +394,221 @@ hamburger.addEventListener('click', () => {
 
 
 
+// Spabad function
+
+let productsData = [];
+
+// 1. Robust CSV Parser (handles commas and newlines inside double quotes)
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const nextChar = text[i + 1];
+
+    if (char === '"') {
+      if (inQuotes && nextChar === '"') {
+        cell += '"';
+        i++; // Skip escaped quote
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (char === "," && !inQuotes) {
+      row.push(cell.trim());
+      cell = "";
+    } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
+      if (char === "\r") i++;
+      row.push(cell.trim());
+      if (row.some(col => col !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell.trim());
+    if (row.some(col => col !== "")) rows.push(row);
+  }
+
+  // Convert rows into objects using the header row (row 0)
+  const headers = rows[0];
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, idx) => {
+      obj[h.trim()] = r[idx] || "";
+    });
+    return obj;
+  });
+}
+
+// Helper to fix Windows backslashes (\) in CSV image paths
+function fixPath(path) {
+  return path ? path.replace(/\\/g, "/") : "";
+}
+
+// 2. Main Function: Render a product by its 0-based CSV row index
+window.loadProduct = function(index) {
+  const item = productsData[index];
+  if (!item) return;
+
+  // Update Hero, Brand, Name & Prices
+  const heroImg = document.getElementById("dpHeroImg");
+  heroImg.src = fixPath(item["Hero"]);
+  heroImg.alt = item["Namn"];
+
+  document.getElementById("dpBrand").textContent = item["Märke"];
+  document.getElementById("dpName").textContent = item["Namn"];
+  document.getElementById("dpOldPrice").textContent = item["Ordinarie pris"] ? `${item["Ordinarie pris"]} kr` : "";
+  document.getElementById("dpCurrentPrice").textContent = item["Nuvarande pris"] ? `${item["Nuvarande pris"]} kr` : "";
+  document.getElementById("dpDescription").textContent = item["Beskrivning"];
+
+  // Build Specifications List (splits multiline specs into <li> items)
+  const specsList = document.getElementById("dpSpecs");
+  specsList.innerHTML = "";
+  item["Specifikationer"].split(/\r?\n/).forEach(line => {
+    const cleanLine = line.trim();
+    if (cleanLine) {
+      const li = document.createElement("li");
+      li.textContent = cleanLine;
+      specsList.appendChild(li);
+    }
+  });
+
+  // Topview & Sideview Images
+  const topView = document.getElementById("dpTopView");
+  const sideView = document.getElementById("dpSideView");
+  topView.src = fixPath(item["Topview"]);
+  sideView.src = fixPath(item["Sideview"]);
+
+  // Build Thumbnail Gallery from Bild1 through Bild10 (handles BIld7 capitalization)
+  const gallery = document.getElementById("dpGallery");
+  gallery.innerHTML = "";
+  const imageKeys = ["Bild1", "Bild2", "Bild3", "Bild4", "Bild5", "Bild6", "BIld7", "Bild8", "Bild9", "Bild10"];
+
+  imageKeys.forEach(key => {
+    const imgPath = fixPath(item[key]);
+    if (imgPath) {
+      const img = document.createElement("img");
+      img.src = imgPath;
+      img.alt = `${item["Namn"]} - ${key}`;
+      img.loading = "lazy";
+      img.addEventListener("click", () => openLightbox(imgPath));
+      gallery.appendChild(img);
+    }
+  });
+
+  // Highlight active selector button if present
+  document.querySelectorAll("#productSelector button").forEach((btn, i) => {
+    btn.classList.toggle("active", i === index);
+  });
+};
+
+// 3. Lightbox Popup Controls
+const lightbox = document.getElementById("dpLightbox");
+const lightboxImg = document.getElementById("dpLightboxImg");
+const lightboxClose = document.getElementById("dpLightboxClose");
+
+function openLightbox(src) {
+  if (!src || !lightbox || !lightboxImg) return;
+  lightboxImg.src = src;
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+
+// Only attach lightbox listeners on pages that actually have #dpLightbox
+if (lightbox && lightboxImg && lightboxClose) {
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  // Enable zoom on Topview and Sideview images too
+  document.querySelectorAll(".zoomable-img").forEach(img => {
+    img.addEventListener("click", () => openLightbox(img.src));
+  });
+}
+
+
+// 4. Fetch CSV on page load & load initial index (from ?product=X or default 0)
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    // Update path to wherever you store your CSV file
+    const response = await fetch("AllaProdukter - Spabad.csv");
+    const csvText = await response.text();
+    productsData = parseCSV(csvText);
+
+    // Optional: Auto-generate quick-switch buttons for all 9 models
+    const selector = document.getElementById("productSelector");
+    if (selector) {
+      productsData.forEach((prod, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = prod["Namn"].split("–")[0].split("-")[0].trim(); // e.g., "Tynningö", "Muskö"
+        btn.addEventListener("click", () => loadProduct(idx));
+        selector.appendChild(btn);
+      });
+    }
+
+    // Check URL parameter ?product=0..8, otherwise load index 0 (Tynningö)
+    const params = new URLSearchParams(window.location.search);
+    const startIndex = parseInt(params.get("product"), 10);
+    loadProduct(!isNaN(startIndex) && productsData[startIndex] ? startIndex : 0);
+  } catch (err) {
+    console.error("Kunde inte ladda produktdata från CSV:", err);
+  }
+});
+
+// 1. Thumbnail hover & tap image switcher (works anytime, anywhere in the DOM)
+document.addEventListener("mouseover", (e) => {
+    const thumb = e.target.closest(".swimspa-thumbs img");
+    if (!thumb) return;
+    switchSwimspaThumb(thumb);
+});
+
+document.addEventListener("click", (e) => {
+    // Handle thumbnail tap on touchscreens
+    const thumb = e.target.closest(".swimspa-thumbs img");
+    if (thumb) {
+        switchSwimspaThumb(thumb);
+        return;
+    }
+
+    // Handle "MER INFO" and "✕ Stäng" flip buttons
+    const flipBtn = e.target.closest(".flip-trigger");
+    if (flipBtn) {
+        const card = flipBtn.closest(".swimspa-card");
+        if (card) card.classList.toggle("flipped");
+    }
+});
+
+function switchSwimspaThumb(thumb) {
+    const card = thumb.closest(".swimspa-card");
+    if (!card) return;
+
+    const mainImg = card.querySelector(".swimspa-main-img");
+    if (mainImg) {
+        mainImg.src = thumb.src;
+        mainImg.alt = thumb.alt;
+    }
+
+    card.querySelectorAll(".swimspa-thumbs img").forEach(t => t.classList.remove("active"));
+    thumb.classList.add("active");
+}
+
+
 
 

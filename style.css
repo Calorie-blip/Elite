@@ -157,7 +157,7 @@ header > a,
     }
 }
 
-@media (max-width: 1440px) {
+@media (max-width: 900px) {
     .BottomHeader{
         margin-bottom: 40px;
     }
@@ -190,9 +190,6 @@ header > a,
         transform: translateY(-20px);
     }
 
-}
-
-@media (max-width: 900px) {
     header {
         height: 76px;
         flex-direction: row;
@@ -282,6 +279,7 @@ header > a,
 
 .dropdown button {
     justify-content: left;
+    margin:0;
 }
 
 .dropdown::after {
@@ -302,10 +300,6 @@ header > a,
 .drop-btn {
     background-color: transparent !important;
     text-align: left;
-}
-
-.dropdown button {
-    margin:0;
 }
 
 .dropdown-menu {
@@ -335,6 +329,8 @@ header > a,
     transform: rotate(180deg);
 }
 
+
+
 .dropdown.force-close .dropdown-menu {
     opacity: 0 !important;
     visibility: hidden !important;
@@ -345,7 +341,7 @@ header > a,
     transform: rotate(0deg) !important;
 }
 
-.dropdown-menu a {
+.dropdown-menu a{
     color: var(--Base);
     text-decoration: none;
     font-family: 'Manrope', sans-serif;
@@ -355,18 +351,90 @@ header > a,
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+.NestedDropdown {
+    position: relative;
+    max-width: none;
+    width: 100%;
+}
+
+.NestedDropdown::after {
+    display: none;
+}
+
+.Nesteddrop-btn {
+    width: 100%;
+    padding: 8px 20px;
+    color: var(--Base);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.13rem;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent !important;
+}
+
+.NestedDropdown-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: static;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    background-color: transparent;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+}
+
+.NestedDropdown.open .NestedDropdown-menu {
+    max-height: 400px;
+    padding: 4px 0 12px 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-menu .NestedDropdown-menu a {
+    padding: 10px 20px 10px 36px;
+    line-height: 1.4;
+    font-size: 0.8rem;
+}
+
+.NestedDropdown-menu a {
+    padding: 6px 20px 6px 36px;
+    font-size: 0.8rem;
+}
+
+.dropdown.open > .drop-btn .Nestedarrow,
+.NestedDropdown.open > .Nesteddrop-btn .Nestedarrow {
+    transform: rotate(180deg);
+}
+
+.dropdown.force-close > .drop-btn .arrow {
+    transform: rotate(0deg) !important;
+}
+
+
+
 @media (hover: hover) {
     .nav-link:hover {
         color: var(--SecondaryText);
     }
 
     .drop-btn:hover,
-    .dropdown:hover .drop-btn {
-        color: var(--Base);
+    .dropdown:hover .drop-btn, .Nesteddrop-btn:hover, .NestedDropdown:hover {
+        color: var(--SecondaryText);
     }
 
-    .dropdown-menu a:hover {
-        background-color: var(--TextButtons);
+    .dropdown-menu a:hover, .NestedDropdown-menu a:hover {
+        color: var(--SecondaryText);
     }
 }
 
@@ -414,7 +482,7 @@ header.menu-open .hamburger-btn span:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-@media (max-width: 1440px) {
+@media (max-width: 900px) {
     .BottomHeader {
         display: flex;
         flex-direction: column;
@@ -473,7 +541,7 @@ header.menu-open .hamburger-btn span:nth-child(3) {
 /* body */
 
 html, body {
-    background-color: var(--Base);
+    background-color: var(--Accent);
     margin: 0;
     padding: 0;
     width: 100%;
@@ -715,28 +783,29 @@ button {
     margin-top: 6px;
 }
 
-.Bronze {
+.Bronze, .Silver, .Gold, .Platinum {
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.Bronze,
+.comparison-table th:nth-child(2) {
     color: #9A3412;
-    font-size: 1.1rem;
-    font-weight: 650;
 }
 
-.Silver {
+.Silver,
+.comparison-table th:nth-child(3) {
     color: #64748B;
-    font-size: 1.1rem;
-    font-weight: 650;
 }
 
-.Gold {
+.Gold,
+.comparison-table th:nth-child(4) {
     color: #B45309;
-    font-size: 1.1rem;
-    font-weight: 650;
 }
 
-.Platinum {
+.Platinum,
+.comparison-table th:nth-child(5) {
     color: #113255;
-    font-size: 1.1rem;
-    font-weight: 650;
 }
 
 .Price {
@@ -880,95 +949,189 @@ button {
     }
 }
 
-/*ComparisonTable*/
-
-.Comparisonchart {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
+/* Comparison table */
+.Compare {
+  width: calc(100% - 48px);
+  max-width: 1100px;
+  margin: 50px auto;
   box-sizing: border-box;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .comparison-table {
   width: 100%;
-  max-width: 900px;
-  margin: 40px auto;
-  border-collapse: collapse;
+  min-width: 18.75rem;
+  table-layout: fixed;
+  border-spacing: 0;
   text-align: center;
   color: var(--TextButtons);
-}
-
-.comparison-table .feature-header,
-.comparison-table td:first-child {
-  text-align: left;
-  padding-right: 24px;
+  font: 0.9375rem/1.45 'Manrope', sans-serif;
 }
 
 .comparison-table th {
-  vertical-align: bottom;
-  padding: 16px 12px;
-  border-bottom: 2px solid var(--Dividers);
-  font-size: 0.9rem;
+  padding: 24px 4px;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.comparison-table .feature-header {
+  width: 48%;
+  box-sizing: border-box;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.comparison-table .eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+}
+
+.comparison-table h2 {
+  margin: 0;
 }
 
 .comparison-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--Dividers);
-  font-size: 0.9rem;
+  padding: 13px 4px;
+  border-top: 1px solid color-mix(in srgb, var(--Dividers) 55%, transparent);
 }
 
-
-.check::before {
-  content: "\2713";
-  color: #16a34a;
-  font-weight: bold;
-  font-size: 1.2rem;
+.comparison-table :is(th, td):first-child {
+  text-align: left;
+  padding-inline: 24px 12px;
+  text-wrap: pretty;
 }
 
-.cross::before {
-  content: "\2717";
-  color: #dc2626;
-  font-weight: bold;
-  font-size: 1.2rem;
+.comparison-table .discount-cell {
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .Compare {
-    width: 88%;
-    margin: 0 auto;
-    padding: 0;
+.comparison-table .check,
+.comparison-table .cross {
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  vertical-align: middle;
+  border-radius: 50%;
+}
+
+.comparison-table .check {
+  color: var(--Accent);
+}
+
+.comparison-table .check::before {
+  content: "";
+  width: 0.32rem;
+  height: 0.62rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.comparison-table .cross::before,
+.comparison-table .cross::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 0.875rem;
+  border-top: 2px solid #afafaf;
+  transform: rotate(45deg);
+}
+
+.comparison-table .cross::after {
+  transform: rotate(-45deg);
+}
+
+@media (hover: hover) {
+  .comparison-table tbody tr:hover td {
+    background-color: var(--Base);
   }
+}
 
+@media (max-width: 1440px) {
+  .Compare {
+    max-width: 912px;
+  }
+}
+
+@media (max-width: 800px) {
   .comparison-table {
-    width: 100%;
-    margin: 24px auto;
+    font-size: 0.875rem;
   }
 
   .comparison-table th {
-    padding: 12px 6px;
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
+    letter-spacing: normal;
+    text-transform: none;
+    padding-block: 18px;
+  }
+
+  .comparison-table .feature-header {
+    width: 42%;
+  }
+
+  .comparison-table :is(th, td):first-child {
+    padding-inline: 16px 8px;
+  }
+}
+
+@media (max-width: 650px) {
+  .Compare {
+    width: calc(100% - 32px);
+  }
+
+  .comparison-table {
+    font-size: 0.8125rem;
+  }
+
+  .comparison-table th {
+    font-size: 0.75rem;
+    padding-inline: 0;
+  }
+
+  .comparison-table :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--Cards);
+    padding-left: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison-table h2 {
+    font-size: 1rem;
+    text-wrap: balance;
   }
 
   .comparison-table td {
-    padding: 12px 6px;
-    font-size: 0.78rem;
+    padding: 10px 0;
   }
 
-  .comparison-table .feature-header,
-  .comparison-table td:first-child {
-    position: sticky;
-    left: 0;
-    background-color: var(--Base);
-    padding-right: 10px;
-    z-index: 1;
+  .comparison-table .check,
+  .comparison-table .cross {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .comparison-table th:last-child {
+    width: 3.75rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .Compare {
+    width: calc(100% - 16px);
   }
 
-  .check::before,
-  .cross::before {
-    font-size: 1rem;
+  .comparison-table :is(th, td):first-child {
+    width: 40%;
+    padding-inline: 8px 4px;
   }
 }
 
@@ -1118,15 +1281,15 @@ button {
 }
 
 .byggSektion1 {
-  background-image: url('images/stock/Gen/Poolfancy.jpg');
+  background-image: url('images/stock/Gen/Poolfancy.jpeg');
 }
 
 .byggSektion2 {
-  background-image: url('images/stock/Gen/Spafancy.jpg');
+  background-image: url('images/stock/Gen/Spafancy.jpeg');
 }
 
 .byggSektion3 {
-  background-image: url('images/stock/Gen/Sketchtofinished.jpg');
+  background-image: url('images/stock/Gen/Sketchtofinished.jpeg');
 }
 
 .Byggcard {
@@ -1288,188 +1451,293 @@ button {
 }
 
 /*KontaktSektion*/
-
 .Kontaktsektion {
     display: flex;
     flex-direction: column;
-    background-color: var(--Accent);
-    padding-top: 40px;
-    padding-bottom: 80px;
-    padding-left: 20%;
-    padding-right: 20%;
     align-items: center;
-    justify-content: center;
-    gap: 40px;
+    gap: 32px;
+    background-color: var(--Accent);
+    padding: 48px max(24px, 6%) 72px;
+    color: var(--Base);
+    font-family: 'Manrope', sans-serif;
 }
 
-.Kontaktsektion h2 {
-    color:var(--Base);
-}
-
+.Kontaktsektion h2,
 .Kontaktsektion p {
     color: var(--Base);
+    text-align: center;
+    margin: 0;
 }
 
-.step {
+.Kontaktsektion .step {
     display: none;
+    width: min(100%, 840px);
+    scroll-margin-top: 136px;
+    min-width: 0;
 }
 
-.step h3 {
-    color: var(--Base);
-    font-size: 0.9rem;
-    justify-self: bottom;
-
-}
-
-.nav, .nav-next, .submitbtn {
-    background-color: #0000;
-}
-
-.step.active {
+.Kontaktsektion .step.active {
     display: flex;
     flex-direction: column;
-    gap: 1em;
-    scroll-margin-top: 200px;
+    gap: 24px;
 }
 
-.option-group {
-    display:flex;
-    gap: 1em;
+.Kontaktsektion .step h2:focus {
+    outline: none;
 }
 
-.nav-btns {
+#step-start {
+    align-items: center;
+    gap: 12px;
+}
+
+#step-start h2,
+#step-contact h2 {
+    margin-bottom: 12px;
+}
+
+.Kontaktsektion fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    margin: 0;
+}
+
+.Kontaktsektion legend,
+.Kontaktsektion .project-end label,
+#step-contact label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0;
+    margin-bottom: 9px;
+}
+
+.Kontaktsektion legend small {
+    margin-left: 6px;
+    font-weight: 400;
+    color: var(--Dividers);
+}
+
+.Kontaktsektion .option-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+    gap: 10px;
+}
+
+.Kontaktsektion .cover-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.Kontaktsektion .wide-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.Kontaktsektion .wide-options > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.Kontaktsektion .choice-btn {
     display: flex;
-    justify-content: space-evenly;
-}
-
-.step input[type="text"],
-.step input[type="email"],
-.step input[type="tel"],
-.step textarea {
-  width: 100%;
-  max-width: 420px;
-  padding: 12px 18px;
-  margin-top: 8px;
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--TextButtons);
-  background-color: var(--Cards);
-  border: 2px solid transparent;
-  border-radius: 10px;
-  outline: none;
-  box-sizing: border-box;
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.step input::placeholder,
-.step textarea::placeholder {
-  color: var(--SecondaryText);
-  opacity: 1;
-}
-
-.step input:hover,
-.step textarea:hover {
-  background-color: var(--SecondaryText);
-}
-
-.step input:focus,
-.step textarea:focus {
-  background-color: var(--Base);
-  border-color: var(--Dividers);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--Dividers) 25%, transparent);
-}
-
-.choice-btn {
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--Base);
     color: var(--TextButtons);
-    background-color: var(--Base);
-    min-width: 130px;
-    min-height: 32px;
-    margin-top: 0;
-    margin-bottom: 30px;
+    font-size: 0.93rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
-.choice-btn:hover {
+#step-start .choice-btn {
+    max-width: 320px;
+}
+
+.Kontaktsektion .choice-btn input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: none;
+    cursor: pointer;
+    accent-color: var(--TextButtons);
+}
+
+.Kontaktsektion .choice-btn:has(:checked) {
+    color: var(--Base);
     background-color: var(--SecondaryText);
-    color: var(--Cards);
+    border-color: var(--Base);
 }
 
-.choice-btn.selected {
-  background-color: var(--SecondaryText);
-  color: var(--Base);
-  font-weight: 600;
+.Kontaktsektion .choice-btn:focus-within,
+.Kontaktsektion button:focus-visible {
+    outline: 2px solid var(--Base);
+    outline-offset: 3px;
+}
+
+.Kontaktsektion .quote-note {
+    margin-top: 10px;
+    color: var(--Dividers);
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+.Kontaktsektion #step-contact {
+    width: min(100%, 480px);
+    gap: 0;
+}
+
+#step-contact label {
+    margin: 14px 0 6px;
+}
+
+#step-contact input,
+#step-contact textarea,
+.Kontaktsektion select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    font: inherit;
+    color: var(--TextButtons);
+    background-color: var(--Cards);
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+
+.Kontaktsektion select {
+    max-width: 390px;
+    cursor: pointer;
+}
+
+#step-contact textarea {
+    resize: vertical;
+}
+
+#step-contact input::placeholder,
+#step-contact textarea::placeholder {
+    color: var(--SecondaryText);
+}
+
+#step-contact input:focus,
+#step-contact textarea:focus,
+.Kontaktsektion select:focus {
+    outline: 2px solid var(--Dividers);
+    outline-offset: 3px;
+}
+
+#quoteError {
+    padding-top: 16px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.Kontaktsektion .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--SecondaryText);
+}
+
+#step-contact .nav-btns {
+    margin-top: 24px;
+}
+
+.Kontaktsektion .nav-btns button {
+    margin: 0;
+    min-height: 44px;
+    padding: 8px 14px;
+    width: auto;
+    min-width: min(136px, 42%);
+    background-color: var(--Base);
+    color: var(--TextButtons);
+}
+
+.Kontaktsektion .nav-btns .nav {
+    background: transparent;
+    color: var(--Base);
+    border: 1px solid var(--Dividers);
+}
+
+.Kontaktsektion .nav-btns button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+@media (hover: hover) {
+    .Kontaktsektion .choice-btn:hover,
+    .Kontaktsektion .nav-btns button:enabled:hover {
+        color: var(--Cards);
+        background-color: var(--SecondaryText);
+        border-color: var(--Dividers);
+    }
 }
 
 .DefaultFlex {
     display: flex;
-    flex-direction: row;
-    gap: 8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px clamp(32px, 6vw, 128px);
     padding-top: 40px;
 }
 
-@media (max-width: 1100px) {
-    .Kontaktsektion {
-        padding-left: 6%;
-        padding-right: 6%;
-    }
-
-    .DefaultFlex {
-        gap: 3rem;
-    }
-    
+.SwimspaTopsection a[data-index="3"] {
+    color: var(--TextButtons);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
     .Kontaktsektion {
-        padding: 40px 20px 64px 20px;
-        text-align: center;
+        padding: 40px 18px 64px;
     }
 
-    .step.active {
-        width: 100%;
-        align-items: center;
-        scroll-margin-top: 100px;
+    .Kontaktsektion .step {
+        scroll-margin-top: 104px;
     }
 
-    #step-start .choice-btn {
-        width: 100%;
-        max-width: 320px;
-        margin-bottom: 12px;
+    .Kontaktsektion .option-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .option-group {
-        justify-content: center;
-        flex-wrap: wrap;
-        width: 100%;
-        margin-bottom: 16px;
+    .Kontaktsektion .option-group > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
     }
 
-    .option-group .choice-btn {
-        margin-bottom: 0;
+    .Kontaktsektion .choice-btn {
+        font-size: 0.9rem;
+        padding: 9px;
+        gap: 7px;
     }
 
-    .nav-btns {
-        width: 100%;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 16px;
-    }
-
-    .nav, .nav-next, .submitbtn {
-        min-width: 130px;
-    }
-
-    .DefaultFlex {
+    .Kontaktsektion .DefaultFlex {
         flex-direction: column;
         align-items: center;
-        gap: 2.5rem;
-        width: 100%;
+    }
+}
+
+@media (max-width: 540px) {
+    .Kontaktsektion .wide-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 374px) {
+    .Kontaktsektion .option-group {
+        grid-template-columns: 1fr;
     }
 
-    .step input[type="text"],
-    .step input[type="email"],
-    .step input[type="tel"],
-    .step textarea {
-        font-size: 16px;
+    .Kontaktsektion .nav-btns button {
+        font-size: 0.88rem;
+        padding-inline: 8px;
     }
 }
 
@@ -1550,71 +1818,20 @@ button {
 }
 
 
-/*Spabad*/
 
-.dynamic-product {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-.dp-hero {
-    position: relative;
-    width: 100%;
-    padding-top: 100px;
-}
+/*Spa/Swimspa site*/
 
-.dp-hero img {
-    position: fixed;
-    top: 100px;
-    left: 0;
-    width: 100%;
-    height: 430px;
-    object-fit: cover;
-    object-position: bottom center;
-    z-index: 0;
-    pointer-events: none;
-    display: block;
-}
-
-.dp-hero-overlay {
-    position: relative;
-    z-index: 2;
-    margin-top: 430px;
-    padding: 20px 28px;
-    background: linear-gradient(
-        to top,
-        var(--TextButtons),
-        color-mix(in srgb, var(--TextButtons) 88%, transparent)
-    );
-    color: var(--Base);
-    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.28);
-}
-
-.dp-brand {
-    font-size: 0.75rem;
+.swimspa-brand {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #777777;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    opacity: 0.85;
-}
-
-.dp-hero-overlay h1 {
-    color: var(--Base);
-    margin: 4px 0 0 0;
-}
-
-.Naub {
-    position: relative;
-    z-index: 2;
-    background-color: var(--Base);
-    display: flex;
-    width: 100%;
-    padding: 36px max(24px, calc((100vw - 1400px) / 2)) 0;
-    box-sizing: border-box;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px;
+    pointer-events: none;
 }
 
 .Naub2 {
@@ -1625,277 +1842,23 @@ button {
     padding-top: 20px;
 }
 
-.product-selector {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    max-height: 65vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    gap: 10px;
-    width: 220px;
-    flex-shrink: 0;
-    margin: 0;
-    padding: 0 12px 0 0;
-    box-sizing: border-box;
-}
 
-.product-selector button {
-    min-width: auto;
-    min-height: 40px;
-    padding: 8px 16px;
-    margin: 0;
-    font-size: 0.8rem;
-    text-align: left;
-}
-
-.product-selector button.active {
-    background-color: var(--SecondaryText);
-}
-
-.dp-main {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    gap: 40px;
-    margin-top: 0;
-    align-items: flex-start;
-}
-
-.dp-info-col {
-    flex: 1.5;
-    min-width: 0;
-}
-
-.dp-prices {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 16px;
-}
-
-.dp-old-price {
+.swimspa-old-price {
+    font-size: 0.85rem;
     text-decoration: line-through;
-    color: var(--SecondaryText);
-    font-size: 1.1rem;
+    color: var(--SecondaryText, #64748b);
+    margin: 0 0 2px 0;
+    line-height: 1.2;
 }
 
-.dp-current-price {
-    color: var(--TextButtons);
-    font-size: 2rem;
-    font-weight: 800;
-}
-
-.dp-description {
-    white-space: pre-line;
-    margin: 0 0 28px 0;
-}
-
-.dp-specs {
-    padding-left: 20px;
-    margin-top: 12px;
-}
-
-.dp-specs li {
-    margin-bottom: 6px;
-    font-size: 0.9rem;
-}
-
-.dp-views-col {
-    flex: 0 0 240px;
+.swimspa-front h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    min-height: 2.4em;
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.dp-view-card {
-    background-color: var(--Cards);
-    border-radius: 12px;
-    padding: 16px;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--TextButtons) 6%, transparent);
-}
-
-.dp-view-card img {
-    width: 100%;
-    max-height: 220px;
-    object-fit: contain;
-    cursor: zoom-in;
-    display: block;
-    margin: 0 auto 8px;
-}
-
-.dp-view-card span {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: var(--TextButtons);
-}
-
-.dp-gallery-section {
-    position: relative;
-    z-index: 2;
-    background-color: var(--Base);
-    width: 100%;
-    padding: 48px max(24px, calc((100vw - 1400px) / 2)) 80px;
-    box-sizing: border-box;
-}
-
-.dp-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-}
-
-.dp-gallery img {
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    border-radius: 10px;
-    cursor: zoom-in;
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--TextButtons) 8%, transparent);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-@media (hover: hover) {
-    .dp-gallery img:hover {
-        transform: scale(1.03);
-        box-shadow: 0 8px 20px color-mix(in srgb, var(--TextButtons) 16%, transparent);
-    }
-}
-
-.dp-lightbox {
-    position: fixed;
-    inset: 0;
-    background-color: color-mix(in srgb, var(--TextButtons) 88%, transparent);
-    backdrop-filter: blur(4px);
-    display: none;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    z-index: 2000;
 }
-
-.dp-lightbox.open {
-    display: flex;
-}
-
-.dp-lightbox img {
-    width: auto;
-    max-width: 92vw;
-    max-height: 82vh;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 20px 50px color-mix(in srgb, var(--TextButtons) 50%, transparent);
-    background-color: var(--Base);
-}
-
-.dp-lightbox-close {
-    position: fixed;
-    top: 20px;
-    right: 28px;
-    background: none !important;
-    border: none !important;
-    min-width: auto !important;
-    min-height: auto !important;
-    margin: 0 !important;
-    color: var(--Base);
-    font-size: 2.5rem;
-    line-height: 1;
-    cursor: pointer;
-}
-
-@media (max-width: 960px) {
-    .dp-hero {
-        padding-top: 76px;
-    }
-
-    .dp-hero img {
-        top: 76px;
-        height: 240px;
-    }
-
-    .dp-hero-overlay {
-        margin-top: 240px;
-    }
-
-    .Naub {
-        flex-direction: column;
-        padding: 20px 20px 0;
-        gap: 16px;
-    }
-
-    .product-selector {
-        flex-direction: row;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        padding: 4px 0 12px 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    .product-selector::-webkit-scrollbar {
-        display: none;
-    }
-
-    .product-selector button {
-        flex-shrink: 0;
-        white-space: nowrap;
-        text-align: center;
-    }
-
-    .dp-main {
-        width: 100%;
-        gap: 28px;
-    }
-
-    .dp-gallery-section {
-        padding: 36px 20px 64px;
-    }
-}
-
-@media (max-width: 768px) {
-    .dp-hero-overlay {
-        padding: 16px 20px;
-    }
-
-    .dp-main {
-        flex-direction: column;
-    }
-
-    .dp-views-col {
-        flex: none;
-        flex-direction: row;
-        width: 100%;
-    }
-
-    .dp-view-card {
-        flex: 1;
-        width: auto;
-    }
-
-    .product-selector button {
-        max-width: 100px;
-    }
-}
-
-@media (max-width: 520px) {
-    .dp-views-col {
-        flex-direction: column;
-    }
-
-    .dp-gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/*Swimspa section*/
 
 .Swimage {
     position: fixed;
@@ -2015,6 +1978,11 @@ button {
 .swimspa-front h2 {
     margin: 0 0 12px 0;
     font-size: 1.35rem;
+}
+
+.swimspa-brand + h2 {
+    margin: 10px 0 2px;
+    text-wrap: balance;
 }
 
 .swimspa-img-wrap {
@@ -2228,6 +2196,135 @@ button {
     }
 }
 
+.swimspa-variants {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 18px 0;
+    margin: 0;
+
+    border-bottom: 1px solid #e2e2e2;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+
+/* Individual size buttons */
+
+.swimspa-variants .swimspa-variant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+
+    height: auto;
+    min-height: 40px;
+
+    padding: 10px 16px;
+    margin: 0;
+
+    background-color: transparent;
+    color: #171717;
+
+    border: 1px solid #d5d5d5;
+    border-radius: 2px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: none;
+
+    box-sizing: border-box;
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+.swimspa-variants .swimspa-variant-btn:hover {
+    background-color: #00000005;
+    border-color: #777777;
+}
+
+
+/* Selected size */
+
+.swimspa-variants .swimspa-variant-btn.active {
+    background-color: #00000006;
+    color: #171717;
+
+    border-color: #171717;
+    box-shadow: inset 0 0 0 1px #171717;
+
+    font-weight: 600;
+}
+
+
+/* Selected size hover */
+
+.swimspa-variants .swimspa-variant-btn.active:hover {
+    background-color: #0000000a;
+    border-color: #171717;
+}
+
+
+/* Prevent global button click animation */
+
+.swimspa-variants .swimspa-variant-btn:active {
+    transform: none;
+}
+
+
+/* Keyboard accessibility */
+
+.swimspa-variants .swimspa-variant-btn:focus-visible {
+    outline: 2px solid #171717;
+    outline-offset: 3px;
+}
+
+
+/* Allow specifications to adjust to additional rows */
+
+.swimspa-back-scroll {
+    min-height: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .swimspa-variants {
+        gap: 6px;
+        padding: 14px 0;
+    }
+
+    .swimspa-variants .swimspa-variant-btn {
+        padding: 10px 12px;
+        font-size: 0.75rem;
+        min-height: 40px;
+    }
+
+}
 
 
 /*Partners section*/
@@ -2248,10 +2345,22 @@ button {
 
 .Partnerimg img {
     width: 256px;
-    height:auto;
+    height: 256px;
+    object-fit: contain;
     padding: 50px;
     flex-shrink: 0;
     box-sizing: content-box;
+}
+
+/* Behåll 356 px per plats i den rullande raden även för tätt beskurna logotyper. */
+.Partnerimg img[src$="/CFgroup.png"] {
+    width: 158px;
+    padding-inline: 99px;
+}
+
+.Partnerimg img[src$="/Pahlen.png"] {
+    width: 180px;
+    padding-inline: 88px;
 }
 
 .Partnerbox {
@@ -2482,6 +2591,394 @@ footer {
     height: 1px;
     align-self: center;
   }
+}
+
+
+/*TillbehörSpecials*/
+
+.Reservmenu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 100px;
+    background-color: var(--Base);
+}
+
+.reservbtn {
+    display: inline-block;
+    padding: 10px 22px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--TextButtons);
+    background-color: var(--Cards);
+    border: 1px solid var(--Dividers);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.reservbtn:hover {
+    border-color: var(--Accent);
+    color: var(--Accent);
+}
+
+.CurrentReserv {
+    background-color: var(--HeaderFooter);
+    color: var(--Cards);
+    border-color: var(--HeaderFooter);
+    font-weight: 600;
+}
+
+.CurrentReserv:hover {
+    background-color: var(--Accent);
+    border-color: var(--Accent);
+    color: var(--Cards);
+}
+
+
+/* Lamellöverdrag och poolstommar */
+.LamellPage,
+.PoolPage {
+    --page-header: 100px;
+    overflow-x: clip;
+}
+
+.LamellPage main,
+.PoolPage main {
+    padding-top: var(--page-header);
+    background-color: var(--Base);
+}
+
+.LamellHero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(320px, 25.5vw, 430px);
+    background-color: var(--Base);
+}
+
+/* Låt produkterna glida över bilden som på Swimspa när höjden räcker. */
+@media (min-width: 901px) and (min-height: 700px) {
+    .LamellHero,
+    .PoolHero {
+        position: sticky;
+        top: var(--page-header);
+    }
+}
+
+.LamellPhoto {
+    position: relative;
+}
+
+.LamellPhoto img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 70% center;
+}
+
+.LamellPage:has([data-value-index="top-nova"].CurrentReserv) .LamellPhoto img {
+    object-position: 91% center;
+}
+
+.LamellIntro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 40px clamp(36px, 6vw, 112px);
+}
+
+.LamellIntro h1,
+.LamellIntro p {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.LamellContent,
+.PoolContent {
+    position: relative;
+    z-index: 2;
+    background-color: var(--Base);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.15);
+}
+
+.LamellContent .Reservmenu {
+    padding: 40px 16px 0;
+}
+
+.LamellContent .swimspa-back-header {
+    border-bottom: 0;
+}
+
+.LamellContent .swimspa-price {
+    white-space: normal;
+}
+
+.LamellContent .swimspa-flip-back {
+    width: auto;
+    margin-left: auto;
+    padding: 0;
+}
+
+@media (min-width: 1280px) {
+    .LamellContent .swimspa-flip-back {
+        padding-inline: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .LamellPage,
+    .PoolPage {
+        --page-header: 76px;
+    }
+
+    .LamellHero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .LamellPhoto {
+        height: clamp(170px, 42vw, 320px);
+    }
+
+    .LamellIntro {
+        padding: 28px 24px 32px;
+        gap: 12px;
+    }
+
+    .LamellContent .Reservmenu {
+        padding-top: 28px;
+    }
+
+    .LamellContent .SwimSpasida {
+        margin-top: 0;
+        padding-top: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .LamellContent .reservbtn {
+        padding-inline: 12px;
+    }
+
+    .LamellContent .swimspa-back-header {
+        gap: 8px;
+    }
+}
+
+
+/* Poolstommar */
+.PoolHero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.PoolHero .SpacePhoto {
+    height: clamp(180px, 28.65vw, 680px);
+    object-fit: cover;
+    object-position: center 56%;
+}
+
+.PoolIntro {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 0;
+    text-align: center;
+}
+
+.PoolIntro h1 {
+    margin: 0 0 16px;
+}
+
+.PoolIntro p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+.PoolPage main a {
+    color: var(--TextButtons);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--Dividers);
+}
+
+.PoolPage main a:hover,
+.PoolPage main a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.PoolGuide {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: clamp(40px, 4vw, 64px) 6vw;
+}
+
+.PoolDetails,
+.PoolPlanning {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 6vw, 96px);
+    row-gap: 28px;
+}
+
+.PoolDetails {
+    align-items: center;
+}
+
+.PoolPlanning {
+    margin-top: clamp(40px, 4vw, 64px);
+    padding-top: clamp(32px, 3vw, 48px);
+    border-top: 1px solid var(--Dividers);
+}
+
+.PoolGuide h2,
+.PoolGuide p {
+    margin: 0;
+}
+
+.PoolGuide h2 {
+    margin-bottom: 12px;
+}
+
+.PoolDetails p + h2 {
+    margin-top: 28px;
+}
+
+.PoolGuide .PoolCompare {
+    margin-top: 20px;
+}
+
+.PoolWall {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 26px clamp(18px, 3vw, 44px) 30px;
+    box-sizing: border-box;
+    background: var(--Cards);
+    border-radius: 5px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.PoolWall h3 {
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+.PoolLayers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+    column-gap: 12px;
+}
+
+.PoolLayers svg {
+    display: block;
+    width: 100%;
+    grid-row: 1 / 4;
+}
+
+.PoolLayers p {
+    grid-column: 2;
+}
+
+.PoolQuote {
+    max-width: 660px;
+    margin: clamp(40px, 4vw, 64px) auto 0;
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.PoolPage .PoolContact {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .PoolIntro {
+        max-width: 560px;
+        padding-top: 32px;
+    }
+
+    .PoolGuide {
+        max-width: 560px;
+        padding: 32px 24px 40px;
+    }
+
+    .PoolDetails,
+    .PoolPlanning {
+        grid-template-columns: 1fr;
+    }
+
+    .PoolPlanning {
+        margin-top: 32px;
+        padding-top: 28px;
+    }
+}
+
+@media (max-width: 420px) {
+    .PoolWall {
+        padding: 20px 10px;
+    }
+    .PoolLayers {
+        column-gap: 6px;
+    }
+    .PoolLayers p {
+        max-width: 8ch;
+    }
+}
+
+
+/*AquaMove*/
+
+.Aquamoveassets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3em;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 15px;
+    background-color: var(--Base);
+    
+}
+
+.Aquamoveassets video, .Aquamoveassets img{
+    max-width: 100%;
+    height: auto;
+}
+
+.Aquamoveassets a:hover{
+    transform: scale(1.05);
+    transition: 0.15s ease-in-out;
+}
+
+
+.Aquamovecards {
+    display:flex;
+    justify-content: center;
+    text-align: left;
+    padding-top:25px;
+    gap: 5em;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+
+.Imagewithtext{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2em;
+}
+
+.Imagewithtext img{
+    max-width: 70%;
 }
 
 /* animations */

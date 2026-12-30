@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaLamell – Lamellöverdrag | Elite Pool design</title>
+    <meta name="description" content="Jämför lamellöverdragen AquaLamell, Top Nova och Top One och se färgerna för varje lamelltyp.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/Logo/ElitePoolLogo_wave.png">
+</head>
+<body class="LamellPage">
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="LamellHero" aria-labelledby="modelName">
+            <div class="LamellPhoto">
+                <img id="modelPhoto" alt="" fetchpriority="high">
+            </div>
+            <div class="LamellIntro" aria-live="polite">
+                <h1 id="modelName"></h1>
+                <p id="modelIntro"></p>
+            </div>
+        </section>
+
+        <div class="LamellContent">
+            <div class="Divider" aria-hidden="true"></div>
+            <nav class="Reservmenu" data-catalog="lamell" aria-label="Välj lamellöverdrag">
+                <a class="reservbtn" href="#aqualamell" data-value-index="aqualamell"
+                   data-csv="AllaProdukter - AquaLamell.csv">AquaLamell</a>
+                <a class="reservbtn" href="#top-nova" data-value-index="top-nova"
+                   data-csv="AllaProdukter - Top Nova.csv">Top Nova</a>
+                <a class="reservbtn" href="#top-one" data-value-index="top-one"
+                   data-csv="AllaProdukter - Top One.csv">Top One</a>
+            </nav>
+
+            <div class="SwimSpasida">
+                <div class="swimspa-grid" id="categoryGrid" aria-busy="true"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="Naub2">
+        <div class="Hidden active" data-index="3">
+            <div id="contact-placeholder"></div>
+        </div>
+    </div>
+    <div id="footer-placeholder"></div>
+
+    <script src="includes.js"></script>
+</body>
+</html>

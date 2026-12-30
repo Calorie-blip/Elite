@@ -1,0 +1,274 @@
+<div class="Kontaktsektion">
+    <h2>KONTAKTA OSS</h2>
+
+    <section class="step active" id="step-start">
+        <h2 tabindex="-1">Vad kan vi hjälpa dig med?</h2>
+        <button type="button" class="choice-btn" data-key="category" data-value="Pool" data-next="step-pool">Pool</button>
+        <button type="button" class="choice-btn" data-key="category" data-value="Spabad" data-next="step-spabad">Spabad</button>
+        <button type="button" class="choice-btn" data-key="category" data-value="Helentreprenad" data-next="step-Helentreprenad">Helentreprenad</button>
+        <button type="button" class="choice-btn" data-key="category" data-value="Service &amp; Renovering" data-next="step-Service">Service &amp; Renovering</button>
+        <button type="button" class="choice-btn" data-key="category" data-value="ServiceAvtal" data-next="step-serviceavtal">ServiceAvtal</button>
+    </section>
+
+    <form class="step quote-choices" id="step-pool" aria-labelledby="heading-pool">
+        <h2 id="heading-pool" tabindex="-1">Berätta om din pool</h2>
+        <fieldset>
+            <legend><span>Pooltyp</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="pool_type" value="Thermoblock"> <span>Thermoblock</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_type" value="Gjuten stomme"> <span>Gjuten stomme</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_type" value="Vet ej"> <span>Vet ej</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Storlek</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="pool_size" value="3 × 6 m"> <span>3 × 6 m</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_size" value="4 × 8 m"> <span>4 × 8 m</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_size" value="3,5 × 7 m"> <span>3,5 × 7 m</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_size" value="5 × 10 m"> <span>5 × 10 m</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_size" value="Anpassad"> <span>Anpassad</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Utformning</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="pool_shape" value="Standard"> <span>Standard</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_shape" value="Rektangulär"> <span>Rektangulär</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_shape" value="Overflow"> <span>Overflow</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_shape" value="Infinity"> <span>Infinity</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_shape" value="Annat"> <span>Annat</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Liner</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="pool_liner" value="Svetsad liner"> <span>Svetsad liner</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_liner" value="Påsliner"> <span>Påsliner</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_liner" value="Anpassad"> <span>Anpassad</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Poolskydd</span></legend>
+            <div class="option-group cover-options">
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Barcover"> <span>Barcover</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Coverseal"> <span>Coverseal</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Lamell"> <span>Lamell</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Pooltak"> <span>Pooltak</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Aquamove"> <span>Aquamove</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_cover" value="Vet ej"> <span>Vet ej</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Värme</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="pool_heating" value="Elvärme"> <span>Elvärme</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_heating" value="Värmepump"> <span>Värmepump</span></label>
+                <label class="choice-btn"><input type="radio" name="pool_heating" value="Värmeväxlare"> <span>Värmeväxlare</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Tillval</span> <small>Välj flera</small></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Autodos"> <span>Autodos</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Jetstream"> <span>Jetstream</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Trappa"> <span>Trappa</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="RGB-Belysning"> <span>RGB-Belysning</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Underlag</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="site_description" value="Berg"> <span>Berg</span></label>
+                <label class="choice-btn"><input type="radio" name="site_description" value="Jord"> <span>Jord</span></label>
+                <label class="choice-btn"><input type="radio" name="site_description" value="Bef. altan"> <span>Bef. altan</span></label>
+            </div>
+        </fieldset>
+        <div class="project-end">
+            <label for="projectEnd">Önskat projektslut</label>
+            <select id="projectEnd" name="timeline" data-key="timeline">
+                <option value="">Välj månad och år</option>
+            </select>
+        </div>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="nav-next">Nästa →</button>
+        </div>
+    </form>
+
+    <form class="step quote-choices" id="step-spabad" aria-labelledby="heading-spabad">
+        <h2 id="heading-spabad" tabindex="-1">Berätta om ditt spabad</h2>
+        <fieldset>
+            <legend><span>Spatyp</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="spa_type" value="Spabad"> <span>Spabad</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_type" value="Rostfritt spabad"> <span>Rostfritt spabad</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_type" value="Platsbyggt spabad"> <span>Platsbyggt spabad</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_type" value="Annat"> <span>Annat</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Placering</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="spa_placement" value="Inomhus"> <span>Inomhus</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_placement" value="Utomhus"> <span>Utomhus</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_placement" value="Integrerad i altan"> <span>Integrerad i altan</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Tillval</span> <small>Välj flera</small></legend>
+            <div class="option-group wide-options">
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Locklyftare"> <span>Locklyftare</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Spatrappa"> <span>Spatrappa</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Boosterseat"> <span>Boosterseat</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Poolmate – Floating drink tray"> <span>Poolmate – Floating drink tray</span></label>
+                <label class="choice-btn"><input type="checkbox" name="addons" value="Spadammsugare"> <span>Spadammsugare</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Massage</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="spa_massage" value="Ja"> <span>Ja</span></label>
+                <label class="choice-btn"><input type="radio" name="spa_massage" value="Nej"> <span>Nej</span></label>
+            </div>
+        </fieldset>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="nav-next">Nästa →</button>
+        </div>
+    </form>
+
+    <form class="step quote-choices" id="step-Helentreprenad" aria-labelledby="heading-Helentreprenad">
+        <h2 id="heading-Helentreprenad" tabindex="-1">Berätta om projektet</h2>
+        <fieldset>
+            <legend><span>Vad ingår i projektet?</span> <small>Välj flera</small></legend>
+            <div class="option-group wide-options">
+                <label class="choice-btn"><input type="checkbox" name="turnkey_scope" value="Pool + Markarbete"> <span>Pool + Markarbete</span></label>
+                <label class="choice-btn"><input type="checkbox" name="turnkey_scope" value="Altan / Trädäck"> <span>Altan / Trädäck</span></label>
+                <label class="choice-btn"><input type="checkbox" name="turnkey_scope" value="Spabad / Bastu"> <span>Spabad / Bastu</span></label>
+                <label class="choice-btn"><input type="checkbox" name="turnkey_scope" value="Komplett utemiljö"> <span>Komplett utemiljö</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Platsbeskrivning</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="site_description" value="Bergigt"> <span>Bergigt</span></label>
+                <label class="choice-btn"><input type="radio" name="site_description" value="Trädgård"> <span>Trädgård</span></label>
+                <label class="choice-btn"><input type="radio" name="site_description" value="Altan"> <span>Altan</span></label>
+                <label class="choice-btn"><input type="radio" name="site_description" value="Annat"> <span>Annat</span></label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend><span>Tidslinje</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="timeline" value="Denna säsong"> <span>Denna säsong</span></label>
+                <label class="choice-btn"><input type="radio" name="timeline" value="Nästa säsong"> <span>Nästa säsong</span></label>
+                <label class="choice-btn"><input type="radio" name="timeline" value="Annat"> <span>Annat</span></label>
+            </div>
+        </fieldset>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="nav-next">Nästa →</button>
+        </div>
+    </form>
+
+    <form class="step quote-choices" id="step-Service" aria-labelledby="heading-Service">
+        <h2 id="heading-Service" tabindex="-1">Service &amp; Renovering</h2>
+        <fieldset aria-describedby="service_type-note">
+            <legend><span>Typ av ärende</span></legend>
+            <div class="option-group wide-options">
+                <label class="choice-btn"><input type="radio" name="service_type" value="Felsökning &amp; Service Pool"> <span>Felsökning &amp; Service Pool</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Felsökning &amp; Service Spa"> <span>Felsökning &amp; Service Spa</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Linerbyte"> <span>Linerbyte</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Poolrenovering"> <span>Poolrenovering</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Renovering teknik"> <span>Renovering teknik</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Uppgradering teknik"> <span>Uppgradering teknik</span></label>
+                <label class="choice-btn"><input type="radio" name="service_type" value="Öppning/Stängning"> <span>Öppning/Stängning *</span></label>
+            </div>
+            <p class="quote-note" id="service_type-note">* Enstaka tillfällen, annars via serviceavtal.</p>
+        </fieldset>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="nav-next">Nästa →</button>
+        </div>
+    </form>
+
+    <form class="step quote-choices" id="step-serviceavtal" aria-labelledby="heading-serviceavtal">
+        <h2 id="heading-serviceavtal" tabindex="-1">Förfrågan om serviceavtal</h2>
+        <fieldset>
+            <legend><span>Vad gäller serviceavtalet?</span></legend>
+            <div class="option-group">
+                <label class="choice-btn"><input type="radio" name="agreement_for" value="Pool"> <span>Pool</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_for" value="Spa"> <span>Spa</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_for" value="Pool &amp; Spa"> <span>Pool &amp; Spa</span></label>
+            </div>
+        </fieldset>
+        <fieldset aria-describedby="agreement_plan-note">
+            <legend><span>Vilket serviceavtal är du intresserad av?</span> <span aria-hidden="true">*</span></legend>
+            <div class="option-group wide-options">
+                <label class="choice-btn"><input type="radio" name="agreement_plan" value="Brons"> <span>Brons</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_plan" value="Silver"> <span>Silver</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_plan" value="Guld"> <span>Guld</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_plan" value="Platinum"> <span>Platinum</span></label>
+                <label class="choice-btn"><input type="radio" name="agreement_plan" value="Våröppning/Vinterstängning"> <span>Våröppning/Vinterstängning</span></label>
+            </div>
+            <p class="quote-note" id="agreement_plan-note">* Detta är inte bindande utan en förfrågan.</p>
+        </fieldset>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="nav-next">Nästa →</button>
+        </div>
+    </form>
+
+    <form class="step" id="step-contact" method="post" aria-labelledby="contact-title">
+        <h2 id="contact-title" tabindex="-1">Dina kontaktuppgifter</h2>
+        <label for="userName">Namn *</label>
+        <input type="text" id="userName" name="user_name" autocomplete="name" required maxlength="120">
+        <label for="userEmail">E-post *</label>
+        <input type="email" id="userEmail" name="user_email" autocomplete="email" required maxlength="254">
+        <label for="userPhone">Telefonnummer</label>
+        <input type="tel" id="userPhone" name="user_phone" autocomplete="tel" maxlength="40">
+        <label for="userAddress">Adress</label>
+        <input type="text" id="userAddress" name="address" autocomplete="street-address"
+               placeholder="T.ex. Ekvägen 4, 131 40 Nacka" maxlength="240">
+        <label for="userMessage">Meddelande</label>
+        <textarea id="userMessage" name="message" rows="4" placeholder="Berätta gärna mer om din förfrågan" maxlength="5000"></textarea>
+        <p id="quoteError" role="alert" hidden></p>
+        <div class="nav-btns">
+            <button type="button" class="nav" data-back>← Tillbaka</button>
+            <button type="submit" class="submitbtn" id="submitBtn">Skicka förfrågan</button>
+        </div>
+    </form>
+
+    <section class="step" id="step-thanks" aria-live="polite">
+        <h2 tabindex="-1">Tack för din förfrågan!</h2>
+        <p>Vi har tagit emot dina uppgifter och återkommer inom kort.</p>
+    </section>
+
+    <div class="DefaultFlex">
+        <div class="Footerbox">
+            <a href="https://www.google.com/maps/search/?api=1&query=%22Utg%C3%A5r%20fr%C3%A5n%20Nacka%2FV%C3%A4rmd%C3%B6%2C%20arbetar%20i%20hela%20Stockholm%2C%20Sweden%22" target="_blank" rel="noopener noreferrer">
+                <img src="images/Icons/Plats.png">
+            </a>
+            <p>Värmdö</p>
+        </div>
+        <div class="Footerbox">
+            <a href="tel:+46708224800">
+                <img src="images/Icons/Phone.png">
+            </a>
+            <p>+46 70-822 48 00 (Ej SMS)</P>
+        </div>
+        <div class="Footerbox">
+            <a href="mailto:order@elitepoolochspa.se">
+                <img src="images/Icons/mail.png">
+            </a>
+            <p>order@elitepoolochspa.se</p>
+        </div>
+         <div class="Footerbox"><a href="https://www.instagram.com/elitepoolochspa.se/" target="_blank" rel="noopener noreferrer">
+            <img src="images/Icons/Insta.png">
+            <p>@elitepoolochspa.se</p>
+            </a>
+        </div>
+    </div>
+    <p> vi har showroom på hålluddsvägen 14, 134 40 Gustavsberg</p>
+</div>

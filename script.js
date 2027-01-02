@@ -143,6 +143,82 @@ function setupDropdownMenus() {
 onReady(setupDropdownMenus);
 
 
+// Both enquiry forms use the same contact fields and EmailJS template.
+function bindContactSubmission(form, getDetails, onSuccess) {
+  const send = form.querySelector('[type="submit"]');
+  const error = form.querySelector('[role="alert"]');
+  const back = form.querySelector('[data-back]');
+  const dialog = form.closest('dialog');
+  const close = dialog?.querySelector('.enquiry-close');
+  const sendLabel = send.textContent;
+
+  function setSending(busy) {
+    send.disabled = busy;
+    send.textContent = busy ? 'Skickar…' : sendLabel;
+    if (back) back.disabled = busy;
+    if (close) close.disabled = busy;
+    form.setAttribute('aria-busy', String(busy));
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    const details = getDetails();
+    if (!details) return;
+
+    const values = new FormData(form);
+    const field = key => values.get(key).trim();
+    if (!field('user_name')) {
+      error.textContent = 'Ange ditt namn.';
+      error.hidden = false;
+      form.elements.namedItem('user_name').focus();
+      return;
+    }
+
+    const address = field('address') || 'Ej angivet';
+    const payload = {
+      service_id: "service_4c2frgj",
+      template_id: "template_q9wyx6g",
+      user_id: "hu0Bgmj0N6Ebvuo6C",
+      template_params: {
+        ...details,
+        user_name: field('user_name'),
+        user_email: field('user_email'),
+        user_phone: field('user_phone') || 'Ej angivet',
+        address,
+        postal_code: address, // Keep older EmailJS templates working.
+        message: field('message') || 'Inget meddelande bifogat.'
+      }
+    };
+
+    error.hidden = true;
+    setSending(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('EmailJS HTTP ' + response.status);
+    } catch (err) {
+      console.error('Kunde inte skicka förfrågan.', err);
+      error.textContent = err.name === 'AbortError'
+        ? 'Vi kunde inte bekräfta att din förfrågan kom fram. Kontakta oss på order@elitepoolochspa.se.'
+        : 'Det gick inte att skicka förfrågan. Försök igen eller mejla oss på order@elitepoolochspa.se.';
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest' });
+      return;
+    } finally {
+      clearTimeout(timeout);
+      setSending(false);
+    }
+    onSuccess();
+  });
+}
+
 // Contact form. Only the chosen category contributes answers to the email.
 onReady(() => {
   const section = document.querySelector('.Kontaktsektion');
@@ -151,7 +227,6 @@ onReady(() => {
 
   const start = section.querySelector('#step-start');
   const monthSelect = section.querySelector('#projectEnd');
-  const send = contact.querySelector('#submitBtn');
   const error = contact.querySelector('#quoteError');
   let category;
   let branch;
@@ -203,20 +278,9 @@ onReady(() => {
     showStep(branch);
   });
 
-  function templateParams() {
-    const values = new FormData(contact);
-    const field = key => values.get(key).trim();
-    const address = field('address') || 'Ej angivet';
-    const params = {
-      user_name: field('user_name'),
-      user_email: field('user_email'),
-      user_phone: field('user_phone') || 'Ej angivet',
-      address,
-      postal_code: address, // Keep older EmailJS templates working.
-      message: field('message') || 'Inget meddelande bifogat.',
-      category
-    };
-
+  function selectedAnswers() {
+    if (!branch || !contact.classList.contains('active')) return;
+    const params = { category };
     const labels = {
       pool_type: 'Pooltyp',
       pool_size: 'Storlek',
@@ -248,45 +312,110 @@ onReady(() => {
     return params;
   }
 
-  contact.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!branch || send.disabled || !contact.classList.contains('active')) return;
-    const name = contact.elements.namedItem('user_name');
-    if (!name.value.trim()) {
-      error.textContent = 'Ange ditt namn.';
-      error.hidden = false;
-      name.focus();
-      return;
-    }
-
-    const payload = {
-      service_id: "service_4c2frgj",
-      template_id: "template_q9wyx6g",
-      user_id: "hu0Bgmj0N6Ebvuo6C",
-      template_params: templateParams()
-    };
-
-    error.hidden = true;
-    send.disabled = true;
-    back.disabled = true;
-    send.textContent = 'Skickar…';
-    try {
-      const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) throw new Error('EmailJS HTTP ' + response.status);
-    } catch (err) {
-      console.error('Kunde inte skicka förfrågan.', err);
-      error.textContent = 'Det gick inte att skicka förfrågan. Försök igen eller mejla oss på order@elitepoolochspa.se.';
-      error.hidden = false;
-      send.disabled = false;
-      back.disabled = false;
-      send.textContent = 'Skicka förfrågan';
-      return;
-    }
+  bindContactSubmission(contact, selectedAnswers, () => {
     showStep(section.querySelector('#step-thanks'));
+  });
+});
+
+// Build the enquiry from the card and the options selected at the time of the click.
+function getEnquiryDetails(trigger) {
+  if (trigger.dataset.enquiry === 'agreement') {
+    const title = trigger.closest('.AvtalCard').querySelector('h3').textContent.trim();
+    const plan = title[0] + title.slice(1).toLocaleLowerCase('sv-SE');
+    const toggle = document.querySelector('input[name="planToggle"]:checked');
+    const scope = toggle.labels[0].textContent.trim();
+    return {
+      selection: 'Serviceavtal ' + plan + ' – ' + scope,
+      category: 'ServiceAvtal',
+      agreement_plan: plan,
+      agreement_for: scope.replace(' + ', ' & '),
+      summary: 'Kategori: Serviceavtal\nÖnskat serviceavtal: ' + plan + '\nAvser: ' + scope
+    };
+  }
+
+  const card = trigger.closest('.swimspa-card');
+  const name = card.dataset.product || card.querySelector('.swimspa-front h2').textContent.trim();
+  const brand = card.querySelector('.swimspa-brand')?.textContent.trim() || '';
+  const variant = card.querySelector('.swimspa-variant-btn.active')?.textContent.trim() || '';
+  const model = card.closest('.LamellContent') ? document.getElementById('modelName').textContent.trim() : '';
+  const color = card.querySelector('.swimspa-thumbs img[aria-pressed="true"]')?.title || '';
+  const includeBrand = brand && !name.toLocaleLowerCase('sv-SE').includes(brand.toLocaleLowerCase('sv-SE'));
+  const selection = [includeBrand && brand, model, name, variant, color].filter(Boolean).join(' – ');
+  return {
+    selection,
+    category: 'Produktförfrågan',
+    product: name,
+    product_brand: brand,
+    product_variant: variant,
+    product_model: model,
+    product_color: color,
+    summary: 'Kategori: Produktförfrågan\nProdukt: ' + selection
+  };
+}
+
+onReady(() => {
+  const dialog = document.getElementById('enquiry-dialog');
+  if (!dialog || !document.querySelector('[data-enquiry], #spaCardGrid, #categoryGrid')) return;
+  const form = dialog.querySelector('form');
+  const title = dialog.querySelector('#enquiry-title');
+  const intro = dialog.querySelector('#enquiry-intro');
+  const introText = intro.textContent;
+  const item = form.elements.namedItem('selection');
+  const done = dialog.querySelector('.enquiry-done');
+  let details;
+  let opener;
+
+  // Copy the field definitions once. Keep the two forms' input values and IDs independent.
+  const fields = document.querySelector('#step-contact .contact-fields').cloneNode(true);
+  fields.querySelectorAll('label').forEach(label => {
+    const control = fields.querySelector('#' + label.htmlFor);
+    control.id = 'enquiry-' + control.id;
+    label.htmlFor = control.id;
+  });
+  fields.querySelector('textarea').rows = 3;
+  item.after(fields);
+
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('button[data-enquiry]');
+    if (!trigger || dialog.open) return;
+    if (!dialog.showModal) {
+      openPanel('3');
+      return;
+    }
+
+    opener = trigger;
+    details = getEnquiryDetails(trigger);
+    title.textContent = details.agreement_plan ? 'Förfrågan om serviceavtal' : 'Produktförfrågan';
+    intro.textContent = introText;
+    form.hidden = false;
+    done.hidden = true;
+    form.querySelector('[role="alert"]').hidden = true;
+    item.value = details.selection;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+
+  dialog.addEventListener('click', event => {
+    if (form.getAttribute('aria-busy') === 'true') return;
+    if (event.target === dialog || event.target.closest('[data-dismiss]')) dialog.close();
+  });
+  dialog.addEventListener('cancel', event => {
+    if (form.getAttribute('aria-busy') === 'true') event.preventDefault();
+  });
+  dialog.addEventListener('close', () => {
+    form.reset();
+    details = null;
+    opener?.focus({ preventScroll: true });
+  });
+
+  bindContactSubmission(form, () => dialog.open && !form.hidden && details, () => {
+    form.hidden = true;
+    form.reset();
+    title.textContent = 'Tack för din förfrågan!';
+    intro.textContent = 'Vi har tagit emot din förfrågan och återkommer till dig inom kort.';
+    done.hidden = false;
+    dialog.scrollTop = 0;
+    title.focus({ preventScroll: true });
   });
 });
 
@@ -607,7 +736,7 @@ function renderSpaCards(products, container) {
 
           </div>
 
-          <button type="button" data-index="3">
+          <button type="button" data-enquiry="product" aria-haspopup="dialog">
             BESTÄLL
           </button>
 

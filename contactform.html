@@ -7,7 +7,7 @@
         <button type="button" class="choice-btn" data-key="category" data-value="Spabad" data-next="step-spabad">Spabad</button>
         <button type="button" class="choice-btn" data-key="category" data-value="Helentreprenad" data-next="step-Helentreprenad">Helentreprenad</button>
         <button type="button" class="choice-btn" data-key="category" data-value="Service &amp; Renovering" data-next="step-Service">Service &amp; Renovering</button>
-        <button type="button" class="choice-btn" data-key="category" data-value="ServiceAvtal" data-next="step-serviceavtal">ServiceAvtal</button>
+        <button type="button" class="choice-btn" data-key="category" data-value="ServiceAvtal" data-next="step-serviceavtal">Serviceavtal</button>
     </section>
 
     <form class="step quote-choices" id="step-pool" aria-labelledby="heading-pool">
@@ -220,19 +220,31 @@
         </div>
     </form>
 
-    <form class="step" id="step-contact" method="post" aria-labelledby="contact-title">
+    <form class="step contact-details" id="step-contact" method="post" aria-labelledby="contact-title">
         <h2 id="contact-title" tabindex="-1">Dina kontaktuppgifter</h2>
-        <label for="userName">Namn *</label>
-        <input type="text" id="userName" name="user_name" autocomplete="name" required maxlength="120">
-        <label for="userEmail">E-post *</label>
-        <input type="email" id="userEmail" name="user_email" autocomplete="email" required maxlength="254">
-        <label for="userPhone">Telefonnummer</label>
-        <input type="tel" id="userPhone" name="user_phone" autocomplete="tel" maxlength="40">
-        <label for="userAddress">Adress</label>
-        <input type="text" id="userAddress" name="address" autocomplete="street-address"
-               placeholder="T.ex. Ekvägen 4, 131 40 Nacka" maxlength="240">
-        <label for="userMessage">Meddelande</label>
-        <textarea id="userMessage" name="message" rows="4" placeholder="Berätta gärna mer om din förfrågan" maxlength="5000"></textarea>
+        <div class="contact-fields">
+            <div>
+                <label for="userName">Namn *</label>
+                <input type="text" id="userName" name="user_name" autocomplete="name" required maxlength="120">
+            </div>
+            <div>
+                <label for="userEmail">E-post *</label>
+                <input type="email" id="userEmail" name="user_email" autocomplete="email" required maxlength="254">
+            </div>
+            <div>
+                <label for="userPhone">Telefonnummer</label>
+                <input type="tel" id="userPhone" name="user_phone" autocomplete="tel" maxlength="40">
+            </div>
+            <div>
+                <label for="userAddress">Adress</label>
+                <input type="text" id="userAddress" name="address" autocomplete="street-address"
+                       placeholder="T.ex. Ekvägen 4, 131 40 Nacka" maxlength="240">
+            </div>
+            <div class="contact-wide">
+                <label for="userMessage">Meddelande</label>
+                <textarea id="userMessage" name="message" rows="4" placeholder="Berätta gärna mer om din förfrågan" maxlength="5000"></textarea>
+            </div>
+        </div>
         <p id="quoteError" role="alert" hidden></p>
         <div class="nav-btns">
             <button type="button" class="nav" data-back>← Tillbaka</button>
@@ -272,3 +284,27 @@
     </div>
     <p> vi har showroom på hålluddsvägen 14, 134 40 Gustavsberg</p>
 </div>
+
+<dialog id="enquiry-dialog" aria-labelledby="enquiry-title" aria-describedby="enquiry-intro">
+    <div class="Kontaktsektion enquiry-panel">
+        <button type="button" class="enquiry-close" data-dismiss aria-label="Stäng förfrågan">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M3 3l14 14M17 3L3 17"/>
+            </svg>
+        </button>
+        <h2 id="enquiry-title" tabindex="-1" autofocus>Skicka en förfrågan</h2>
+        <p id="enquiry-intro">Vår webbshop är under uppbyggnad. Under tiden kan du skicka en förfrågan här så återkommer vi till dig.</p>
+
+        <form class="contact-details" id="enquiry-form" method="post">
+            <label for="enquiry-item">Din förfrågan gäller</label>
+            <textarea id="enquiry-item" name="selection" rows="2" readonly></textarea>
+            <!-- Samma kontaktfält som i sista steget i kontaktformuläret. -->
+            <p role="alert" hidden></p>
+            <div class="nav-btns">
+                <p>Förfrågan är inte bindande.</p>
+                <button type="submit" class="submitbtn">Skicka förfrågan</button>
+            </div>
+        </form>
+        <button type="button" class="enquiry-done" data-dismiss hidden>Stäng</button>
+    </div>
+</dialog>

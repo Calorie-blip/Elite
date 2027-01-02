@@ -6,7 +6,7 @@
     --Dividers: #C8C5BF;
     --TextButtons: #191919;
     --SecondaryText: #555555;
-    --Accent: #202020;
+    --Accent: #181818;
     --HeaderFooter: #111111;
 
 }
@@ -537,6 +537,59 @@ header.menu-open .hamburger-btn span:nth-child(3) {
     
 }
 
+
+@media (max-width: 900px) {
+    /* Behåll en stor tryckyta även när ikonen är mindre. */
+    .hamburger-btn {
+        left: 10px;
+        height: 44px;
+        gap: 5px;
+    }
+
+    .hamburger-btn span {
+        width: 24px;
+        margin: 0;
+    }
+
+    header.menu-open .hamburger-btn {
+        top: 38px !important;
+        left: 10px !important;
+    }
+
+    header.menu-open .hamburger-btn span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    header.menu-open .hamburger-btn span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    header.menu-open .HeaderLogoLink {
+        transform: none;
+    }
+
+    header .navleft,
+    header .navright {
+        padding: 0 20px;
+        gap: 0;
+        transform: none;
+    }
+
+    header .drop-btn,
+    header .navright .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0;
+        width: 100%;
+        max-width: none;
+    }
+
+    header .dropdown::after {
+        display: none;
+    }
+}
 
 /* body */
 
@@ -1356,6 +1409,29 @@ button {
   }
 }
 
+@media (max-width: 767px) {
+  .byggSektion1,
+  .byggSektion2,
+  .byggSektion3 {
+    /* Alla tre bilder är 1493 × 640. Håll texten precis under bilden. */
+    background-size: 100% auto;
+    padding-top: calc(100% * 640 / 1493);
+  }
+
+  .Hidden[data-index="1"] > .Divider {
+    display: block;
+    background-color: var(--HeaderFooter);
+  }
+
+  .Byggcard {
+    padding: 28px 24px 0;
+  }
+
+  .Byggcard p {
+    padding-inline: 0;
+  }
+}
+
 
 /*Reparationer section*/
 
@@ -1505,7 +1581,7 @@ button {
 
 .Kontaktsektion legend,
 .Kontaktsektion .project-end label,
-#step-contact label {
+.contact-details label {
     display: block;
     font-size: 0.95rem;
     font-weight: 600;
@@ -1594,12 +1670,12 @@ button {
     gap: 0;
 }
 
-#step-contact label {
+.contact-details label {
     margin: 14px 0 6px;
 }
 
-#step-contact input,
-#step-contact textarea,
+.contact-details input,
+.contact-details textarea,
 .Kontaktsektion select {
     box-sizing: border-box;
     width: 100%;
@@ -1617,23 +1693,28 @@ button {
     cursor: pointer;
 }
 
-#step-contact textarea {
+.contact-details input,
+.contact-details textarea {
+    display: block;
+}
+
+.contact-details textarea {
     resize: vertical;
 }
 
-#step-contact input::placeholder,
-#step-contact textarea::placeholder {
+.contact-details input::placeholder,
+.contact-details textarea::placeholder {
     color: var(--SecondaryText);
 }
 
-#step-contact input:focus,
-#step-contact textarea:focus,
+.contact-details input:focus,
+.contact-details textarea:focus,
 .Kontaktsektion select:focus {
     outline: 2px solid var(--Dividers);
     outline-offset: 3px;
 }
 
-#quoteError {
+.contact-details [role="alert"] {
     padding-top: 16px;
     text-align: left;
     overflow-wrap: anywhere;
@@ -1647,7 +1728,7 @@ button {
     border-top: 1px solid var(--SecondaryText);
 }
 
-#step-contact .nav-btns {
+.contact-details .nav-btns {
     margin-top: 24px;
 }
 
@@ -1678,6 +1759,155 @@ button {
         color: var(--Cards);
         background-color: var(--SecondaryText);
         border-color: var(--Dividers);
+    }
+}
+
+/* Produkt- och avtalsförfrågan */
+html:has(#enquiry-dialog[open]) {
+    overflow: hidden;
+}
+
+#enquiry-dialog {
+    box-sizing: border-box;
+    width: min(660px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    border: 0;
+    border-radius: 16px;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--Base);
+    background-color: var(--Accent);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+#enquiry-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+#enquiry-dialog [hidden] {
+    display: none;
+}
+
+#enquiry-dialog .enquiry-panel {
+    display: block;
+    padding: 32px 36px;
+}
+
+.enquiry-panel .enquiry-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    margin: 0;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--Base);
+    background: transparent;
+}
+
+.enquiry-panel .enquiry-close:hover {
+    background-color: var(--SecondaryText);
+}
+
+#enquiry-title {
+    text-align: left;
+    padding-right: 42px;
+    font-size: clamp(1.25rem, 3vw, 1.55rem);
+    line-height: 1.25;
+    outline: none;
+}
+
+#enquiry-intro {
+    text-align: left;
+    line-height: 1.5;
+    margin: 10px 0 20px;
+    color: var(--Dividers);
+}
+
+#enquiry-item {
+    field-sizing: content;
+    resize: none;
+    background: color-mix(in srgb, var(--Accent) 90%, var(--Base));
+    border-color: var(--SecondaryText);
+    color: var(--Base);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#enquiry-form .contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+}
+
+#enquiry-form .contact-wide {
+    grid-column: 1 / -1;
+}
+
+#enquiry-form input::placeholder,
+#enquiry-form textarea::placeholder {
+    font-size: 0.9rem;
+}
+
+#enquiry-form .nav-btns {
+    align-items: center;
+}
+
+#enquiry-form .nav-btns p {
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--Dividers);
+}
+
+.enquiry-panel .enquiry-done {
+    min-height: 44px;
+    max-width: 150px;
+    color: var(--TextButtons);
+    background: var(--Base);
+}
+
+@media (max-width: 560px) {
+    #enquiry-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100dvh - 20px);
+    }
+
+    #enquiry-dialog .enquiry-panel {
+        padding: 24px 18px;
+    }
+
+    .enquiry-panel .enquiry-close {
+        top: 12px;
+        right: 8px;
+    }
+
+    #enquiry-intro {
+        margin-bottom: 12px;
+    }
+
+    #enquiry-form .contact-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #enquiry-form label {
+        margin-top: 10px;
+    }
+
+    #enquiry-form .nav-btns {
+        margin-top: 16px;
+        padding-top: 14px;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    #enquiry-form .submitbtn {
+        max-width: none;
+        width: 100%;
     }
 }
 
@@ -1721,6 +1951,50 @@ button {
     .Kontaktsektion .DefaultFlex {
         flex-direction: column;
         align-items: center;
+    }
+}
+
+@media (max-width: 767px) {
+    .Kontaktsektion {
+        gap: 24px;
+        padding-bottom: 28px;
+    }
+
+    .Kontaktsektion .DefaultFlex {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 18px 8px;
+        padding-top: 12px;
+    }
+
+    .Kontaktsektion .Footerbox,
+    .Kontaktsektion .Footerbox a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .Kontaktsektion .Footerbox img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+
+    .Kontaktsektion .Footerbox p {
+        font-size: clamp(0.7rem, 3.35vw, 0.8rem);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+    }
+
+    .Kontaktsektion .DefaultFlex + p {
+        width: 100%;
+        font-size: 0.85rem;
+        max-width: 18em;
     }
 }
 
@@ -2157,6 +2431,10 @@ button {
         padding: 0 18px;
     }
 
+    .SwimspaTopsection + .SwimSpasida {
+        margin-top: 0;
+    }
+
     .swimspa-grid {
         grid-template-columns: 1fr;
         max-width: 480px;
@@ -2165,7 +2443,21 @@ button {
 
     .swimspa-card {
         perspective: none;
-        height: 620px;
+        height: auto;
+    }
+
+    /* Extra rader med miniatyrer ska inte tränga undan beskrivningen. */
+    .swimspa-card-inner {
+        height: auto;
+    }
+
+    .swimspa-front {
+        position: relative;
+        min-height: 620px;
+    }
+
+    .swimspa-short-desc {
+        flex: 1 0 auto;
     }
 
     .swimspa-card-inner,
@@ -2188,7 +2480,8 @@ button {
     }
 
     .swimspa-card.flipped .swimspa-front {
-        display: none;
+        /* Behåll kortets höjd när specifikationerna visas. */
+        visibility: hidden;
     }
 
     .swimspa-card.flipped .swimspa-back {
@@ -2566,30 +2859,34 @@ footer {
 }
 
 
-@media (max-width: 560px) {
+@media (max-width: 767px) {
+  .Partnerbox p {
+    text-align: left;
+    margin: 20px 20px 32px;
+    padding-top: 0;
+  }
+
   footer {
     padding: 32px 20px;
   }
 
   .footercontent {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
   }
 
   .Footernav {
-    flex: 1 1 100%;
+    flex: none;
     width: 100%;
-    max-width: 320px;
+    align-items: flex-start;
+    text-align: left;
   }
-
 
   .Footdivider {
     display: block;
-    width: 60%;
-    max-width: 220px;
+    width: 100%;
     height: 1px;
-    align-self: center;
   }
 }
 
@@ -2801,6 +3098,12 @@ footer {
 .PoolIntro p {
     margin: 0;
     text-wrap: pretty;
+}
+
+@media (max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+    .PoolIntro--stomme p {
+        text-align: left;
+    }
 }
 
 .PoolPage main a {

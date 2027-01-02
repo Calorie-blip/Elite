@@ -1,114 +1,83 @@
 Namn,Märke,Pris1,Pris2,Pris3,Pris4,Pris5,Pris6,Beskrivning,Specifikationer,Topview,Sideview,Bild1,Bild2,Bild3,Bild4,Bild5,Bild6,BIld7,Bild8,Bild9,Bild10,Bild11
-ASIN AQUA Home Pro,Aseko,Redox(47 990),CLF(51 990),,,,,"ASIN AQUA HOME Pro CLF är en doserings- och styrenhet för klorbaserad behandling av poolvatten. Enheten använder en CLF-elektrod för noggrann mätning av fritt klor och en pH-elektrod för exakt pH-reglering. De fyra integrerade peristaltiska doserpumparna styrs av en avancerad doseringsalgoritm med inbyggda säkerhetsfunktioner, och ger dig kristallklart och rent vatten. ASIN AQUA HOME Pro har även en stor rad funktioner för styrning av poolens övriga teknik, vilket ger en hög grad av smart automatisering av poolen.","Reglering av fritt klor med CLF- elektrod och avancerad doseringsalgoritm
-Automatisk pH-reglering med pH- elektrod
-Tidsstyrd dosering av algmedel
-Kontinuerlig lågdoseringsdosering av flockningsmedel (FLOC+C)
-Styrning av varvtalsstyrd cirkulationspump
-Smart styrning av uppvärmning
-Automatisk backspolning av filter
-Automatisk omkoppling av vattenflödet (bräddavlopp / bottenutsug)
-Noggrann mätning av vattennivån med nivåvakt och automatisk reglering av vattennivån
-Detektering av poolskyddets position och rörelse
-Avancerade inbyggda säkerhetsfunktioner
-Vinterläge för underhåll av vattenkvaliteten under årets kalla månader
-Styrning av solvärme och integration med solvärmesystem
-Övervakning av filtertryck
-Extra utgång för PP60-pump för automatisk desinfektion av filtret under backspolning
-Mottagning av signal från solcellssystem och automatisk hantering av energiöverskott
-Integrerat relä för styrning av belysning, med möjlighet att utöka med upp till fyra ytterligare reläer
-Stöd för DMX-protokoll för styrning av RGB-belysning
-Med mobilappen Aseko LIVE och webbapplikationen aseko.cloud får du tillgång till poolens aktuella status och underhållsöversikt i realtid.
-Fjärrstyrning är också tillgänglig via mobilappen Aseko REMOTE, vilket gör det enkelt att hantera poolens system oavsett var du befinner dig.",images\products\Tillbehör\Dosering\exec-5f2b51c6-fd03-4d27-819c-8e1d533894c1.png,images\products\Tillbehör\Dosering\exec-482b92dd-d98e-48a5-becb-25671efdd047.png,images\products\Tillbehör\Dosering\exec-be19e21f-63f1-4f92-bf02-71f077c5c5cb.png,images\products\Tillbehör\Dosering\exec-c2eeefad-f844-4b7b-a95e-dec31e9b0524.png,images\products\Tillbehör\Dosering\exec-d91c0e3a-4461-42f8-a396-414d37483b0e.png,,,,,,,,
-ASIN AQUA Salt Pro,Aseko,Redox(48 990),CLF(51 990),,,,,"ASIN Aqua SALT Pro CLF är ett högpresterande doseringssystemför saltvattenpooler med en salthalt på upp till 4 g/l. ASIN Aqua SALT Pro använder kontrollerad elektrolys för att producera klor, vilket gör att du som poolägare inte behöver köpa hem klor.
-CLF-elektroden mäter fritt klor med hög precision, medan pH-elektroden säkerställer noggrann reglering av pH-värdet. De integrerade peristaltiska doserpumparna styrs av en avancerad doseringsalgoritm med inbyggda säkerhetsfunktioner, och ASIN Aqua SALT Pro kan dessutom styra flertalet funktioner i poolen om så önskas.
-
-Systemet är avsett för utomhuspooler upp till 70 m³ och inomhuspooler upp till 90 m³.","Kontrollerad elektrolys för klorproduktion (upp till 30 g klor per timme vid en salthalt på 4 g/l)
-Automatisk pH-reglering med hjälp av pH-elektrod
-Tidsstyrd dosering av algmedel eller APS (Aseko Photocatalitic Stabilizer)
-Kontinuerlig lågflödesdosering av flockningsmedel (till exempel ASEKO FLOC+C)
-Styrning av varvtalsstyrd cirkulationspump
-Intelligent värmestyrning
-Automatisk backspolning
-Automatisk växling av vattenflöde (bräddavlopp/bottensug)
-Noggrann nivåmätning med trycknivågivare samt automatisk nivåreglering
-Avkänning av poolskyddets position
-Stöd för DMX-protokoll för styrning av RGB-belysning
-Avancerade inbyggda säkerhetsfunktioner
-Vinterläge för underhåll av poolvattnet under den kalla årstiden
-Solläge för automatisk omledning av vattenflödet till solpaneler eller solfångare
-Övervakning av filtertryck
-Extra utgång för PP60-pump för automatisk filterdesinfektion under backspolning
-Mottagning av signal från solcellsanläggning (PV-system) och automatisk hantering av energiöverskott
-Med mobilappen Aseko LIVE och webbplattformen aseko.cloud kan du övervaka poolens aktuella status och underhåll i realtid.
-Fjärrstyrning är även möjlig via mobilappen Aseko REMOTE.",images\products\Tillbehör\Dosering\prosalt-1.png,images\products\Tillbehör\Dosering\prosalt-2.png,images\products\Tillbehör\Dosering\prosalt-3.png,images\products\Tillbehör\Dosering\prosalt-5.png,images\products\Tillbehör\Dosering\prosalt-6.png,images\products\Tillbehör\Dosering\prosalt-7.png,images\products\Tillbehör\Dosering\prosalt-8.png,,,,,,
-ASIN AQUA Net +,Aseko,Redox(31 990),CLF(36 990),,,,,"ASIN AQUA Net+ kontrollerar poolvattnet och doserar kemikalier vid behov. Med sin tredje doserpump kan ASIN AQUA Net+ även dosera flockningsmedel eller
-algbekämpningsmedel vilket ger poolägaren extra bra kontroll över poolens vattenkvalitet.
-ASIN AQUA Net+ kan självklart kopplas till appen Aseko Live för smart övervakning.","ASIN AQUA Net+ kontrollerar poolvattnet och doserar kemikalier vid behov. Med sin tredje doserpump kan ASIN AQUA Net+ även dosera flockningsmedel eller
-algbekämpningsmedel vilket ger poolägaren extra bra kontroll över poolens vattenkvalitet.
-ASIN AQUA Net+ kan självklart kopplas till appen Aseko Live för smart övervakning.",images\products\Tillbehör\Dosering\net+-1.png,images\products\Tillbehör\Dosering\net+-2.png,images\products\Tillbehör\Dosering\net+-3.png,images\products\Tillbehör\Dosering\net+-4.png,images\products\Tillbehör\Dosering\net+-5.png,,,,,,,,
-ASIN AQUA Net,Aseko,Redox(29 505),CLF(35 499),,,,,"ASIN AQUA Net är ett kompakt doserings-och kontrollsystem från ASEKO som både mäter vattenkvaliteten i poolen och doserar rätt mängd kemikalier. Utrustad med peristaltiska pumpar för extra hållbarhet, användarvänlig touchskärm med hög kontrast, pooltemperaturgivare, elektronisk flödesvakt, samt sondhållare, doserpumpar och flödeskontroll som alla är integrerade.ASIN AQUA Net VS passar pooler upp till 120 m3 och har även LAN-anslutning som gör att den kan kopplas till Internet för övervakning via dator eller mobil vart du än befinner dig.
-
-Enda skillnaden mellan ”pH/CLF (friklormätning) och ”pH/Redox” är vilken typ av mätelektrod som medföljer i lådan.
-Det går att byta mellan mätmetoderna i efterhand genom att inskaffa en ny elektrod, montera i maskinen och byta val av elektrod i mjukvaran.","Kompakt design
-Peristaltiska pumpar
-Användarvänlig touchskärm
-Pooltemperaturgivare
-Elektronisk flödesvakt
-För pooler upp till 250 m3
-Kan övervakas via dator eller mobil",images\products\Tillbehör\Dosering\net-1.png,images\products\Tillbehör\Dosering\net-2.png,images\products\Tillbehör\Dosering\net-3.png,,,,,,,,,,
-ASIN AQUA Salt NET,Aseko,Redox(30 990),CLF(34 990),,,,,ASIN AQUA Salt NET är en smart saltvattensklorinator som håller koll på vattnets värden. Utöver saltcell och doserpump för pH finns också en pump för flockningsmedel eller algbekämpningsmedel. Även ASIN AQUA Salt Net kan övervakas via Aseko Live direkt i telefonen.,ASIN AQUA Salt NET är en smart saltvattensklorinator som håller koll på vattnets värden. Utöver saltcell och doserpump för pH finns också en pump för flockningsmedel eller algbekämpningsmedel. Även ASIN AQUA Salt Net kan övervakas via Aseko Live direkt i telefonen.,images\products\Tillbehör\Dosering\saltnet-1.png,images\products\Tillbehör\Dosering\saltnet-2.png,images\products\Tillbehör\Dosering\saltnet-3.png,images\products\Tillbehör\Dosering\saltnet-4.png,images\products\Tillbehör\Dosering\saltnet-5.png,,,,,,,,
-Mr Pure Pro Saltklorinator lS MPP24Premium,Aquark,MPP24Premium(26 990),,,,,,"Låt Mr. Pure Pro sköta övervakningen av vattenkvaliteten medan du lägger tid på annat, som att bada i poolen.
-Med sin inverterteknik övervakar Mr. Pure Pro vattnet i realtid, och doserar alltid rätt mängd klor.
-Installationen är enkel och du slipper anborrningsbyglar.","Mr. Pure Pro visar den aktuella vattenkvaliteten direkt på skärmen på ett tydligt sätt. Detta gör Mr. Pure Pro
-lätt att använda även för den som saknar kemikunskaper men passar även för den som vill läsa av poolens
-mätvärden i realtid. Läs av ORP, salthalt, vattentemperatur, och pH-värde med en enda blick på displayen.
-Mr. Pure Pro sänker salthalten ytterligare, ner till 1 g/liter. Slipp oron över att poolen har för låg eller för hög
-salthalt. Luta dig tillbaka och låt Mr. Pure Pro göra sitt. Både dina badgäster och poolens komponenter
-kommer att dra fördel av den låga salthalten.
-Den inverterstyrda klorproduktionen anpassar sig automatiskt efter behovet över dagen, vilket kan spara
-upp till 1000 kWh under fem års drift.
-Vid hög belastning så som många badgäster, eller vid väderomslag, aktiveras Turbo-läget som ökar
-kapaciteten upp till 130 % för snabb återställning till kristallklart vatten.",images\products\Tillbehör\Dosering\mrpure-1.png,images\products\Tillbehör\Dosering\mrpure-5.png,images\products\Tillbehör\Dosering\mrpure-6.png,,,,,,,,,,
-Mr Pure Saltklorinator MPS22Premium,Aquark,MPS22Premium(21 490),,,,,,"Mr. Pure är en exklusiv saltklorinator med inverterteknik som håller koll på vattenvärdena i poolen och justerar klormängden efter behov.
-Mr. Pure passar poolstorlek 70–90 m³ men går även att installera i pooler som är mindre än så. Installationen är enkel och du slipper anborrningsbyglar.","Med avancerade algoritmer styr Mr. Pure klorproduktion och pH reglering i pooler upp till 90 m³.
-Mr. Pure anpassar sig automatisk till olika driftförhållanden vilket ger hög prestanda även vid mycket låga
-salthalter (ner till 1,8 g/l). På så sätt elimineras behovet att tillsätta salt i upp till hela 180 dagar.
-Du ser den aktuella vattenkvaliteten direkt på skärmen - Mr. Pure presenterar poolens värden på ett tydligt
-sätt, även för användare utan kemikunskaper.
-Mr. Pure eliminerar oron för att salthalten ska bli för låg, och för försenad salttillsättning. Tack vare INVERTURBO-
-tekniken arbetar Mr. Pure stabilt vid salthalter så låga som 1,8 g/l, vilket är skonsamt för både
-badgäster och poolens olika komponenter.
-Den inverterstyrda klorproduktionen anpassar sig automatiskt efter det aktuella behovet, vilket kan spara
-upp till 1000 kWh under fem års drift.
-",images\products\Tillbehör\Dosering\mrpure-2.png,images\products\Tillbehör\Dosering\mrpure-3.png,images\products\Tillbehör\Dosering\mrpure-4.png,,,,,,,,,,
-ASIN Aqua Pro,Aseko,Aqua Pro(82 500),,,,,,"ASEKOs proffsenhet för kommersiella pooler, ASIN AQUA Pro, är ett innovativt doserings-och kontrollsystem som både mäter vattenkvaliteten i poolen och doserar rätt mängd kemikalier, så att du kan tänka på annat. Enheten passar också bra för dig med en större exklusiv privat pool som vill ha det allra bästa.","För kommersiella och exklusiva privata pooler upp till 2000 m³
-Denna produkt levereras med följande elektroder för mätning av poolvattnet:
-
-CLF - Friklorelektrod för mätning av fritt klor i ppm (mg/l).
-Redox - Redoxelektrod för mätning av desinfektionskraften i mV.
-pH - pH elektrod för kontunuerlig mätning och dosering av pH justerande medel.
-Det går även att komplettera maskinen med:
-CLT - Totalklorelektrod för att automatiskt presentera mängden bundet klor i vattnet i ppm (mg/l).
-Förutom att ASIN AQUA Pro mäter din vattenkvalitet och doserar rätt mängd kemikalier kan detta superverktyg även sköta en lång rad funktioner i poolen åt dig.
-Till exempel kan ASIN AQUA Pro hantera styrning av:
-
-Cirkulationspumpen - Ställ in olika flöden olika tider på dygnet.
-Automatisk backspolning - Med en Besgo 5-vägsventil som monteras på sandfiltret.
-Automatisk vattenpåfyllning - Antingen via en flottör eller Asekos ""level meter"" samt lämplig påfyllningsventil för färskvattnet.
-Värmeenheter - Externstyr exempelvis en luftvärmepump eller elvärmare.
-Pooltäckning - Få signal från exempelvis ett lamellskydd som indikerar om poolen är öppen eller stängd.
-Vinterdrift - Speciella inställningar för att sätta poolen i ""vinterdvala"".
-Overflow-funktioner - Schemalägg när poolens overflowrännor ska vara aktiva eller inte. Kompletteras med en Besgo 3-vägsventil.
-För att koppla din ASIN AQUA Pro till dessa funktioner krävs tillbehör som inte ingår vid köp. Kontakta oss för en offert och rådgivning.
-
-
-Egenskaper
-
-Kompakt design
-Användarvänlig touchskärm
-Självlärande dosering tack vare AI-teknik
-Pooltemperaturgivare
-För pooler upp till 2000 m3 beroende på val av doserpumpar för kemikalier.
-Kemi och drift kan övervakas via appen ""Aseko Pool Live"". 
-Det inbyggda reläet kan styras via appen ""Aseko Pool Remote"".
-Kan styra cirkulationspump, backspolning, vattenpåfyllning, värmeenheter mm",images\products\Tillbehör\Dosering\asinpro-1.png,images\products\Tillbehör\Dosering\asinpro-2.png,images\products\Tillbehör\Dosering\asinpro-3.png,,,,,,,,,,
+ASIN AQUA Home Pro,Aseko,Redox(47 990),CLF(51 990),,,,,"Doseringssystem för klorbehandlade pooler. Fyra inbyggda pumpar sköter doseringen och du kan även styra värme och cirkulation.","CLF-modell: mätning av fritt klor med CLF-elektrod
+pH-reglering: automatisk med pH-elektrod
+Doserpumpar: 4 peristaltiska pumpar
+Algmedel: tidsstyrd dosering
+Flockningsmedel: kontinuerlig lågdosering av FLOC+C
+Styrning: varvtalsstyrd cirkulationspump och uppvärmning
+Vattenflöde: automatisk växling mellan bräddavlopp och bottenutsug
+Filter: automatisk backspolning och övervakning av filtertryck
+Utgång för PP60-pump för filterdesinfektion vid backspolning
+Vattennivå: nivåvakt med automatisk reglering
+Poolskydd: avkänning av position och rörelse
+Solvärme: integrerad styrning
+Belysning: inbyggt relä med möjlighet till 4 extra reläer
+Solceller: automatisk hantering av energiöverskott
+RGB-belysning: stöd för DMX
+Inbyggda säkerhetsfunktioner och vinterläge
+Övervakning: Aseko LIVE och aseko.cloud
+Fjärrstyrning: Aseko REMOTE",images\products\Tillbehör\Dosering\exec-5f2b51c6-fd03-4d27-819c-8e1d533894c1.png,images\products\Tillbehör\Dosering\exec-482b92dd-d98e-48a5-becb-25671efdd047.png,images\products\Tillbehör\Dosering\exec-be19e21f-63f1-4f92-bf02-71f077c5c5cb.png,images\products\Tillbehör\Dosering\exec-c2eeefad-f844-4b7b-a95e-dec31e9b0524.png,images\products\Tillbehör\Dosering\exec-d91c0e3a-4461-42f8-a396-414d37483b0e.png,,,,,,,,
+ASIN AQUA Salt Pro,Aseko,Redox(48 990),CLF(51 990),,,,,"System för saltvattenpooler som producerar klor genom elektrolys och reglerar pH-värdet automatiskt.","Poolvolym utomhus: upp till 70 m³
+Poolvolym inomhus: upp till 90 m³
+Salthalt: upp till 4 g/l
+Klorproduktion: upp till 30 g/h vid 4 g/l salt
+CLF-modell: mätning av fritt klor med CLF-elektrod
+pH-reglering: automatisk med pH-elektrod
+Doserpumpar: inbyggda peristaltiska pumpar
+Algmedel eller APS: tidsstyrd dosering
+Flockningsmedel: kontinuerlig dosering med lågt flöde
+Styrning: varvtalsstyrd cirkulationspump och uppvärmning
+Vattenflöde: automatisk växling mellan bräddavlopp och bottenutsug
+Filter: automatisk backspolning och övervakning av filtertryck
+Utgång för PP60-pump för filterdesinfektion vid backspolning
+Vattennivå: trycknivågivare med automatisk reglering
+Poolskydd: avkänning av position
+Solläge: automatisk omledning till solpaneler eller solfångare
+Solceller: automatisk hantering av energiöverskott
+RGB-belysning: stöd för DMX
+Inbyggda säkerhetsfunktioner och vinterläge
+Övervakning: Aseko LIVE och aseko.cloud
+Fjärrstyrning: Aseko REMOTE",images\products\Tillbehör\Dosering\prosalt-1.png,images\products\Tillbehör\Dosering\prosalt-2.png,images\products\Tillbehör\Dosering\prosalt-3.png,images\products\Tillbehör\Dosering\prosalt-5.png,images\products\Tillbehör\Dosering\prosalt-6.png,images\products\Tillbehör\Dosering\prosalt-7.png,images\products\Tillbehör\Dosering\prosalt-8.png,,,,,,
+ASIN AQUA Net +,Aseko,Redox(31 990),CLF(36 990),,,,,"Systemet kontrollerar poolvattnet och doserar kemikalier efter behov. En tredje pump kan dosera flockningsmedel eller algmedel.","Dosering: behovsstyrd
+Tredje doserpump: flockningsmedel eller algmedel
+Övervakning: Aseko LIVE",images\products\Tillbehör\Dosering\net+-1.png,images\products\Tillbehör\Dosering\net+-2.png,images\products\Tillbehör\Dosering\net+-3.png,images\products\Tillbehör\Dosering\net+-4.png,images\products\Tillbehör\Dosering\net+-5.png,,,,,,,,
+ASIN AQUA Net,Aseko,Redox(29 505),CLF(35 499),,,,,"Kompakt system som mäter vattenkvaliteten och doserar kemikalier. Du kan byta mätmetod genom att byta elektrod och ändra inställning i programvaran.","Poolvolym: upp till 250 m³
+Mätmetod: pH/CLF för fritt klor eller pH/Redox
+Doserpumpar: peristaltiska
+Styrning: pekskärm
+Givare: pooltemperatur och elektronisk flödesvakt
+Inbyggd sondhållare och flödeskontroll
+Övervakning: dator eller mobil",images\products\Tillbehör\Dosering\net-1.png,images\products\Tillbehör\Dosering\net-2.png,images\products\Tillbehör\Dosering\net-3.png,,,,,,,,,,
+ASIN AQUA Salt NET,Aseko,Redox(30 990),CLF(34 990),,,,,"Saltklorinator som övervakar vattenvärdena och doserar pH-medel. En extra pump kan dosera flockningsmedel eller algmedel.","Utrustning: saltcell och doserpump för pH
+Extra doserpump: flockningsmedel eller algmedel
+Övervakning: Aseko LIVE i mobilen",images\products\Tillbehör\Dosering\saltnet-1.png,images\products\Tillbehör\Dosering\saltnet-2.png,images\products\Tillbehör\Dosering\saltnet-3.png,images\products\Tillbehör\Dosering\saltnet-4.png,images\products\Tillbehör\Dosering\saltnet-5.png,,,,,,,,
+Mr Pure Pro Saltklorinator lS MPP24Premium,Aquark,MPP24Premium(26 990),,,,,,"Saltklorinator som anpassar klorproduktionen efter behov. På displayen ser du salthalt, temperatur, pH och ORP i realtid.","Salthalt: ned till 1 g/l
+Klorproduktion: inverterstyrd
+Turboläge: upp till 130 % kapacitet vid hög belastning
+Display: ORP, salthalt, vattentemperatur och pH
+Installation: utan anborrningsbyglar
+Möjlig energibesparing: upp till 1 000 kWh på fem år",images\products\Tillbehör\Dosering\mrpure-1.png,images\products\Tillbehör\Dosering\mrpure-5.png,images\products\Tillbehör\Dosering\mrpure-6.png,,,,,,,,,,
+Mr Pure Saltklorinator MPS22Premium,Aquark,MPS22Premium(21 490),,,,,,"Saltklorinator som reglerar klorproduktion och pH efter poolens behov. Du kan läsa av vattenvärdena direkt på skärmen.","Poolvolym: 70–90 m³, kan även installeras i mindre pooler
+Salthalt: ned till 1,8 g/l
+Klorproduktion: inverterstyrd med INVERTURBO
+Installation: utan anborrningsbyglar
+Möjlig energibesparing: upp till 1 000 kWh på fem år
+Tid mellan salttillsatser: upp till 180 dagar",images\products\Tillbehör\Dosering\mrpure-2.png,images\products\Tillbehör\Dosering\mrpure-3.png,images\products\Tillbehör\Dosering\mrpure-4.png,,,,,,,,,,
+ASIN Aqua Pro,Aseko,Aqua Pro(82 500),,,,,,"Doseringssystem för kommersiella och större privata pooler. Systemet mäter vattenkvaliteten och doserar kemikalier efter behov.","Poolvolym: upp till 2 000 m³ beroende på doserpumpar
+Styrning: pekskärm med självlärande dosering
+Givare: pooltemperatur
+Ingår: elektroder för CLF, redox och pH
+CLF: mäter fritt klor i ppm (mg/l)
+Redox: mäter desinfektionsförmåga i mV
+pH: kontinuerlig mätning och dosering av pH-medel
+Tillval: CLT-elektrod för totalklor och visning av bundet klor
+Övervakning: Aseko Pool Live
+Relästyrning: Aseko Pool Remote
+Följande styrfunktioner kräver tillbehör som säljs separat
+Pumpstyrning: schemalagda flöden
+Automatisk backspolning: Besgo 5-vägsventil på sandfiltret
+Vattenpåfyllning: flottör eller nivåmätare och lämplig påfyllningsventil
+Värme: extern styrning av exempelvis värmepump eller elvärmare
+Poolskydd: signal för öppet eller stängt läge
+Vinterdrift: särskilda inställningar
+Overflow: schemaläggning med Besgo 3-vägsventil",images\products\Tillbehör\Dosering\asinpro-1.png,images\products\Tillbehör\Dosering\asinpro-2.png,images\products\Tillbehör\Dosering\asinpro-3.png,,,,,,,,,,

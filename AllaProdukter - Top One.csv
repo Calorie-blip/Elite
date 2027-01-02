@@ -1,17 +1,18 @@
 ﻿Namn,Märke,Beskrivning,Specifikationer,Bild1,Färg1,Bild2,Färg2,Bild3,Färg3,Bild4,Färg4,Modell,Ingress,Modellbild,Bildtext
-Origin PVC,Pahlén,Origin PVC har tre luftfyllda kammare som håller lamellerna flytande. Gavlarna svetsas med ultraljud för att hålla vattnet ute. Välj en ljus nyans som matchar poolkanten eller blått som tar upp vattnets färg.,"UV-skyddad PVC
-Tre luftkammare
-Ultraljudssvetsade gavlar
-Blå, vit, grå eller beige",images\products\lamell\Origin-PVC-Blue.png,Blå,images\products\lamell\Origin-PVC-White.png,Vit,images\products\lamell\Origin-PVC-Grey.png,Grå,images\products\lamell\Origin-PVC-Beige.png,Beige,Top One,Top One är ett automatiskt poolskydd med en öppen rulle vid poolkanten. Det passar både nya och befintliga pooler. Med fjärrkontrollen kan du rulla ut lamellerna över vattnet och rulla in dem när du vill bada.,images\products\lamell\Top-One.jpg,Öppen lamellrulle vid poolkanten på Top One
-Origin PC Solar,Pahlén,Origin PC är tillverkad av polykarbonat som tål slag bättre än PVC. På Solar-lamellen släpper ovansidan igenom solljuset så att den mörka undersidan kan ta upp värmen.,"UV-skyddad polykarbonat
-Tre luftkammare
-Transparent, Solar eller Alu-look",images\products\lamell\Origin-PC-Solar-Transparent.png,Transparent,images\products\lamell\Origin-PC-Solar.png,Solar,images\products\lamell\Origin-PC-Solar-Alu-Look.png,Alu-look,,,,,,
-Premium PC Solar,Pahlén,Premium PC har fyra luftkammare och större flytkraft än Origin PC. Skarvarna stänger ute solljus för att minska algtillväxten. Urtagen i gavlarna gör det enklare att rengöra lamellerna.,"UV-skyddad polykarbonat
-Fyra luftkammare
-Profilens mått är 67,5 × 16 mm
-Gavlar med urtag för rengöring
-Blå, Solar eller Alu-look",images\products\lamell\Premium-PC-Solar-Blue.png,Blå,images\products\lamell\Premium-PC-Solar.png,Solar,images\products\lamell\Premium-PC-Solar-Alu-Look.png,Alu-look,,,,,,
-Quadro PC Solar,Pahlén,Quadro PC har skarvar som blockerar solljus och minskar risken för algtillväxt inuti lamellerna. Profilen motverkar också kondens. Färgerna Titanium och Guld har en metallisk yta.,"UV-skyddad polykarbonat
-Tre luftkammare
-Ljusavskärmade skarvar
-Svart, Titanium eller Guld",images\products\lamell\Quadro-PC-Solar-Black.png,Svart,images\products\lamell\Quadro-PC-Solar-Titanium.png,Titanium,images\products\lamell\Quadro-PC-Solar-Gold.png,Guld,,,,,,
+Origin PVC,Pahlén,"Tre luftkammare håller lamellerna flytande. De ultraljudssvetsade gavlarna håller vattnet ute.","Material: UV-skyddad PVC
+Luftkammare: 3
+Gavlar: ultraljudssvetsade
+Färger: blå, vit, grå och beige",images\products\lamell\Origin-PVC-Blue.png,Blå,images\products\lamell\Origin-PVC-White.png,Vit,images\products\lamell\Origin-PVC-Grey.png,Grå,images\products\lamell\Origin-PVC-Beige.png,Beige,Top One,Top One är ett automatiskt poolskydd med en öppen rulle vid poolkanten. Det passar både nya och befintliga pooler. Med fjärrkontrollen kan du rulla ut lamellerna över vattnet och rulla in dem när du vill bada.,images\products\lamell\Top-One.jpg,Öppen lamellrulle vid poolkanten på Top One
+Origin PC Solar,Pahlén,"Polykarbonat tål slag bättre än PVC. På Solar-lamellen släpper ovansidan igenom solljus så att den mörka undersidan tar upp värme.","Material: UV-skyddad polykarbonat
+Luftkammare: 3
+Utföranden: transparent, Solar och Alu-look",images\products\lamell\Origin-PC-Solar-Transparent.png,Transparent,images\products\lamell\Origin-PC-Solar.png,Solar,images\products\lamell\Origin-PC-Solar-Alu-Look.png,Alu-look,,,,,,
+Premium PC Solar,Pahlén,"Fyra luftkammare ger större flytkraft än hos Origin PC. Skarvarna stänger ute solljus för att minska algtillväxten.","Material: UV-skyddad polykarbonat
+Luftkammare: 4
+Profilmått: 67,5 × 16 mm
+Gavlar: urtag för enklare rengöring
+Utföranden: blå, Solar och Alu-look",images\products\lamell\Premium-PC-Solar-Blue.png,Blå,images\products\lamell\Premium-PC-Solar.png,Solar,images\products\lamell\Premium-PC-Solar-Alu-Look.png,Alu-look,,,,,,
+Quadro PC Solar,Pahlén,"Skarvarna stänger ute solljus och minskar risken för algtillväxt inuti lamellerna. Profilen motverkar också kondens.","Material: UV-skyddad polykarbonat
+Luftkammare: 3
+Skarvar: ljusavskärmade
+Färger: svart, Titanium och Guld
+Metallisk yta: Titanium och Guld",images\products\lamell\Quadro-PC-Solar-Black.png,Svart,images\products\lamell\Quadro-PC-Solar-Titanium.png,Titanium,images\products\lamell\Quadro-PC-Solar-Gold.png,Guld,,,,,,
